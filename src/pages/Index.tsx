@@ -224,7 +224,7 @@ const HeroQuickLinksCard = ({
     "text-foreground text-[11px] md:text-[15px] font-light leading-snug line-clamp-1 md:line-clamp-2";
   const { posts: dbPosts, loading } = useDbPostsState();
   const latestSong = dbPosts.find((p) => p.section === "shirim");
-  const personalPost = dbPosts.find((p) => p.slug === "toldot-rivka") ?? latestPost;
+  const personalPost = dbPosts.find((p) => p.slug === "vayetze-yesh-hashem") ?? latestPost;
   const iconWrap =
     "shrink-0 w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center md:mt-0.5";
 
