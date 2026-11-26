@@ -17,3 +17,4 @@
 - Keep medicine-fridge public rows separate from admin-only contacts, requests and token hashes; allow anonymous writes only through the validating edge function and service-only atomic RPCs, so public reads never expose private data or account links.
 - Reuse communication drafts, Gmail senders and email layout for system announcements, publishing each draft into one existing community system post through an admin-only atomic RPC; this avoids duplicate mailing and community systems.
 - Use the shared WhatsApp dialog for event and system messages, keeping direct text opening and image download available independently of native sharing; browser share acceptance does not prove WhatsApp delivery.
+- Compose the enabled event brand logo above the cover in the preloaded WhatsApp file; both download and native share must use that same image without changing email or system-message output.

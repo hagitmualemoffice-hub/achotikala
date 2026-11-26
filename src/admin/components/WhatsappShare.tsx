@@ -8,7 +8,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { loadWhatsappImage } from '@/admin/lib/whatsappShare';
 import { toast } from 'sonner';
 
-export default function WhatsappShare({ text, image }: { text: string; image?: string }) {
+export default function WhatsappShare({ text, image, logo }: { text: string; image?: string; logo?: string }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -17,9 +17,9 @@ export default function WhatsappShare({ text, image }: { text: string; image?: s
     if (!image) return;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
-    void loadWhatsappImage(image, controller.signal).then(value => { if (!controller.signal.aborted) setFile(value); });
+    void loadWhatsappImage(image, controller.signal, logo).then(value => { if (!controller.signal.aborted) setFile(value); });
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [image]);
+  }, [image, logo]);
   const nativeShare = () => {
     try {
       if (file && navigator.share && navigator.canShare?.({ files: [file] })) {
