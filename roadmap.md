@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Fix the desktop WhatsApp send so it looks like the email: WhatsApp on the computer currently opens with the text only, while the logo+cover picture sits behind a separate download. Make the branded picture reach the conversation in one obvious action (pending Batya's answer on which part looks wrong).
+
 - [x] Add supplied Vayetze personal post in full (14 paragraphs, exact text verified), summary subtitle, 253KB pink watercolor WebP asset and homepage shortcut. Verified CMS save/read-back, desktop/mobile shortcut navigation, complete article, cover decode and no page errors. Offline distribution remains blocked by the existing snapshot/CDN release issues below; no offline files or release commands changed/run.
 
 - [x] Add admin system announcements using existing communication drafts, Gmail Bcc waves and community system space. Verified authenticated save/reload, compressed WebP upload, Liba title/image read-back, repeat publication retaining one post/image, desktop WhatsApp direct text link and image download, mobile drawer and unconfirmed send rejection. Twenty-three tests passed; TEST draft/post/hearts/media/storage cleaned. No email or WhatsApp delivery sent/verified; frontend unpublished. Offline releases remain blocked by the existing snapshot/CDN issues below.
