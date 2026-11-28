@@ -159,8 +159,8 @@ const lectureCards: LectureCard[] = [
 
 const topNav = [
   { label: "אודות", href: "#about" },
-  { label: "פעילות", href: "#activities" },
-  { label: "פרויקטים", href: "#projects" },
+  { label: "מענים", href: "#home-needs" },
+  { label: "קולות מהשטח", href: "#testimonials" },
   { label: "הקהילה", href: "#communities" },
   { label: "שנדבר חששות?", href: "#concerns" },
   { label: "בלוג", href: "/blog" },

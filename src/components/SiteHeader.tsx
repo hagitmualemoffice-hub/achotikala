@@ -12,9 +12,9 @@ type NavItem =
 
 const navItems: NavItem[] = [
   { label: "אודות", type: "anchor", to: "/#about" },
-  { label: "פעילות", type: "anchor", to: "/#activities" },
+  { label: "מענים", type: "anchor", to: "/#home-needs" },
   { label: "אירועים", type: "page", to: "/events" },
-  { label: "פרויקטים", type: "anchor", to: "/#projects" },
+  { label: "קולות מהשטח", type: "anchor", to: "/#testimonials" },
   { label: "שנדבר חששות?", type: "anchor", to: "/#concerns" },
   { label: "בלוג", type: "page", to: "/blog" },
   { label: "פודקאסט", type: "page", to: "/podcast" },
