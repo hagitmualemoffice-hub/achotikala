@@ -1,10 +1,11 @@
 import type { CommunicationDraft } from './eventCommunication';
+import welcomeCover from '@/assets/welcome-self-embrace.webp.asset.json';
 
 export function welcomeInformationDraft(): CommunicationDraft {
   return {
     event_id: null, communication_kind: 'system', message_kind: 'inbound_welcome',
     subject: 'יש מקום במיוחד בשבילך', title: 'יש מקום במיוחד בשבילך',
-    cover_image: 'https://achotikala.com/email-images/welcome-cover.jpg', registration_url: '', brand_logo_url: '', show_brand_logo: true,
+    cover_image: `https://achotikala.com${welcomeCover.url}`, registration_url: '', brand_logo_url: '', show_brand_logo: true,
     extra_logos: [], audience: 'website', google_label: '', planned_at: null,
     body: `איזה טוב שהגעת אלינו ❤️
 
