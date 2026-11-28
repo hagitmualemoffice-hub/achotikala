@@ -239,6 +239,13 @@
       "when": 1795296746098,
       "tag": "0033_system_publication_update_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1795902166667,
+      "tag": "0034_allow_initiated_welcome_draft",
+      "breakpoints": true
     }
   ]
 }

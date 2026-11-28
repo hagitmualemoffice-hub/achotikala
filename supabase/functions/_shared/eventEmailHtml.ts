@@ -1,6 +1,7 @@
 // One email layout for test and list sends, matching the event window on the site:
 // card with rounded corners, title, date/place rows with pink icons, price boxes, full-width button.
 import { registrationLabel } from './registration.ts';
+import { informationBodyHtml } from './informationEmail.ts';
 const ICONS = 'https://achotikala.com/email-icons';
 
 const escape = (value: unknown) =>
@@ -33,12 +34,13 @@ type EmailInput = {
   coverUrl: string;
   event: Record<string, any>;
   unsubscribeUrl?: string;
+  information?: boolean;
 };
 
 const row = (icon: string, text: string) =>
   `<tr><td width="22" valign="top" style="padding:3px 0 3px 8px"><img src="${ICONS}/${icon}.png" width="16" height="16" alt="" style="display:block"></td><td style="padding:3px 0;font-size:14px;color:${palette.soft}">${text}</td></tr>`;
 
-export function eventEmailHtml({ title, body, registrationHref, logoHtml, coverUrl, event, unsubscribeUrl }: EmailInput): string {
+export function eventEmailHtml({ title, body, registrationHref, logoHtml, coverUrl, event, unsubscribeUrl, information = false }: EmailInput): string {
   const font = "Heebo,'Segoe UI',Arial,sans-serif";
   const time = event.event_time ? ` | ${escape(event.event_time)}${event.end_time ? ` עד ${escape(event.end_time)}` : ''}` : '';
   const when = `${escape(hebrewDay(event.event_date))}${event.hebrew_date ? ` · ${escape(event.hebrew_date)}` : ''}${time}`;
@@ -60,5 +62,7 @@ export function eventEmailHtml({ title, body, registrationHref, logoHtml, coverU
   const footer = unsubscribeUrl
     ? `<tr><td style="padding:18px;border-top:1px solid ${palette.border};font-size:12px;color:${palette.muted};text-align:center"><a href="${unsubscribeUrl}" style="color:${palette.muted}">להסרה מרשימת התפוצה</a></td></tr>` : '';
 
-  return `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600&display=swap" rel="stylesheet"></head><body style="margin:0;background:${palette.background};color:${palette.foreground};font-family:${font}"><table role="presentation" width="100%"><tr><td align="center" style="padding:0 8px"><table role="presentation" width="600" style="width:100%;max-width:600px;direction:rtl;text-align:right;margin:24px auto;border:1px solid ${palette.border};border-radius:16px;overflow:hidden;border-collapse:separate;font-family:${font}">${logoHtml ? `<tr><td style="text-align:center;padding:18px">${logoHtml}</td></tr>` : ''}${cover}<tr><td style="padding:22px 28px 28px"><h1 style="margin:0 0 14px;font-size:24px;font-weight:600;line-height:1.35;color:${palette.foreground};white-space:pre-line">${escape(title)}</h1><table role="presentation" style="border-collapse:collapse;margin:0 0 16px">${details}</table><p style="margin:0;font-size:15px;font-weight:300;line-height:1.75;color:${palette.foreground}">${bodyHtml(body)}</p>${prices}${button}</td></tr>${footer}</table></td></tr></table></body></html>`;
+  const content = information ? informationBodyHtml(body, palette) : `<p style="margin:0;font-size:15px;font-weight:300;line-height:1.75;color:${palette.foreground}">${bodyHtml(body)}</p>`;
+
+  return `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600&display=swap" rel="stylesheet"></head><body style="margin:0;background:${palette.background};color:${palette.foreground};font-family:${font}"><table role="presentation" width="100%"><tr><td align="center" style="padding:0 8px"><table role="presentation" width="600" style="width:100%;max-width:600px;direction:rtl;text-align:right;margin:24px auto;border:1px solid ${palette.border};border-radius:16px;overflow:hidden;border-collapse:separate;font-family:${font}">${logoHtml ? `<tr><td style="text-align:center;padding:18px">${logoHtml}</td></tr>` : ''}${cover}<tr><td style="padding:22px 28px 28px"><h1 style="margin:0 0 14px;font-size:24px;font-weight:600;line-height:1.35;color:${palette.foreground};white-space:pre-line">${escape(title)}</h1><table role="presentation" style="border-collapse:collapse;margin:0 0 16px">${details}</table>${content}${prices}${button}</td></tr>${footer}</table></td></tr></table></body></html>`;
 }

@@ -1,3 +1,4 @@
+import { canBroadcastCommunication } from '../_shared/informationEmail.ts';
 import { communicationSource } from '../_shared/communicationSource.ts';
 import { eventEmailHtml } from '../_shared/eventEmailHtml.ts';
 import { safeRegistrationHref } from '../_shared/registration.ts';
@@ -54,6 +55,7 @@ Deno.serve(async (req) => {
 
     const { data: draft, error: draftError } = await caller.from('event_communications').select('*').eq('id', draftId).single();
     if (draftError || !draft) return json({ error: 'Draft not found' }, 404);
+    if (!canBroadcastCommunication(draft)) return json({ error: 'מייל ההיכרות מיועד למענה לפנייה יזומה בלבד, ולא לשליחה לתפוצה' }, 400);
     if (!draft.subject.trim() || !draft.title.trim()) return json({ error: 'חסרה כותרת' }, 400);
     const registrationHref = safeRegistrationHref(draft.registration_url);
     if (registrationHref === null) return json({ error: 'יש להזין קישור טיקצ׳אק או כתובת מייל תקינים להרשמה' }, 400);
@@ -125,7 +127,7 @@ Deno.serve(async (req) => {
     const palette = { background: '#ffffff', foreground: '#354d64', primary: '#d35b7e', muted: '#737373', border: '#e6e6e6' };
     const logoHtml = [...(draft.show_brand_logo && draft.brand_logo_url ? [{ url: draft.brand_logo_url, alt: 'אחותי כלה' }] : []), ...logos]
       .map((logo) => `<img src="${escape(absolute(logo.url))}" alt="${escape(logo.alt)}" width="100" style="max-width:120px;max-height:72px;object-fit:contain;margin:8px;vertical-align:middle">`).join('');
-    const html = eventEmailHtml({ title: draft.title, body: draft.body, registrationHref, logoHtml, coverUrl: coverUrl ? absolute(coverUrl) : '', event, unsubscribeUrl: UNSUBSCRIBE_URL });
+    const html = eventEmailHtml({ title: draft.title, body: draft.body, registrationHref, logoHtml, coverUrl: coverUrl ? absolute(coverUrl) : '', event, information: draft.communication_kind === 'system', unsubscribeUrl: UNSUBSCRIBE_URL });
 
     // Hidden copy: the batch goes out in Bcc so no reader sees the other addresses.
     const mime = [

@@ -1,3 +1,4 @@
+import { informationBlocks } from '../../../supabase/functions/_shared/informationEmail';
 import { safeRegistrationHref, registrationLabel } from '../../../supabase/functions/_shared/registration';
 export { registrationLabel };
 
@@ -53,7 +54,12 @@ export function bodyToHtml(body: string): string {
   }).join("<br>");
 }
 
-export function bodyToWhatsapp(body: string): string {
+export function bodyToWhatsapp(body: string, information = false): string {
+  if (information) return informationBlocks(body).map(block => {
+    const text = block.text.replace(/\*\*(.+?)\*\*/g, "*$1*");
+    if (block.kind === 'button') return `${text}\n${block.href}`;
+    return block.kind === 'heading' ? `*${text.replace(/\*/g, "")}*` : text;
+  }).join("\n\n");
   return body.split("\n").map((line) => {
     const large = line.startsWith("## ");
     const text = (large ? line.slice(3) : line).replace(/\*\*(.+?)\*\*/g, "*$1*");
@@ -76,7 +82,7 @@ const hebrewDay = (iso: string | null | undefined, withWeekday = true) => {
  * place and seats with the same icons as the email right under it, then the
  * details, prices and registration at the bottom.
  */
-export function whatsappMessage(draft: Pick<CommunicationDraft, "title" | "body" | "registration_url">, event?: WhatsappEvent): string {
+export function whatsappMessage(draft: Pick<CommunicationDraft, "title" | "body" | "registration_url"> & { communication_kind?: string }, event?: WhatsappEvent): string {
   const when = event ? [hebrewDay(event.event_date), event.event_time].filter(Boolean).join(" · ") : "";
   const where = event ? [event.location, event.city].filter(Boolean).join(" · ") : "";
   const seats = event?.capacity != null ? `${event.capacity} מקומות` : "";
@@ -92,7 +98,7 @@ export function whatsappMessage(draft: Pick<CommunicationDraft, "title" | "body"
   return [
     draft.title ? `*${draft.title.replace(/\*/g, "")}*` : "",
     facts,
-    bodyToWhatsapp(draft.body),
+    bodyToWhatsapp(draft.body, draft.communication_kind === "system"),
     prices,
     registrationHref(draft.registration_url) ? (draft.registration_url.startsWith('mailto:') ? registrationLabel(draft.registration_url) : `להרשמה בטיקצ׳אק:\n${draft.registration_url}`) : "",
   ].filter(Boolean).join("\n\n");
