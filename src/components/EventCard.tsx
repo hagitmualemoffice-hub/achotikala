@@ -25,7 +25,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
   const deadline = event.earlyPriceDeadline ? parseISO(event.earlyPriceDeadline) : defaultDeadline;
   const earlyStillValid = event.earlyPrice != null && deadline >= new Date();
 
-  if (event.eventType === "course") {
+  if (event.eventType === "course" && !homepage) {
     return <article id={`event-${event.id}`} onClick={(e) => openFromCard(e, () => onOpen(event))} className="group cursor-pointer rounded-lg overflow-hidden border border-border bg-card flex flex-col" dir="rtl">
       {event.image && <div className="relative h-44 md:h-48 shrink-0 overflow-hidden bg-accent"><img src={event.image} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" /></div>}
       <div className="p-5 flex flex-col flex-1 gap-3">
@@ -159,7 +159,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
             <Sparkles className="h-14 w-14" />
           </div>
         )}
-        {(event.eventType as string) === "course" && (
+        {!homepage && (event.eventType as string) === "course" && (
           <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-sm">
             סדרת חורף
           </div>
@@ -195,20 +195,22 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
       </div>
 
       <div className="p-6 flex flex-col flex-1 text-right" dir="rtl">
-        <h3 className="text-xl md:text-2xl font-semibold text-foreground leading-snug whitespace-pre-line">
-          {event.title}
+        <h3 className={cn("text-xl md:text-2xl font-semibold text-foreground leading-snug whitespace-pre-line", homepage && "md:min-h-[66px]")}>
+          {homepage ? event.title.split(/סדרות? חורף/)[0].trim() : event.title}
         </h3>
-        {event.description && (
-          <p className="mt-3 text-sm text-foreground/70 font-light leading-relaxed line-clamp-2">
-            {event.description}
+        {(event.description || homepage) && (
+          <p className={cn("mt-3 text-sm text-foreground/70 font-light leading-relaxed line-clamp-2", homepage && "md:min-h-[46px]")}>
+            {event.eventType === "course" && event.instructor ? `עם ${event.instructor} · ` : ""}{event.description}
           </p>
         )}
-        <span className="mt-2 text-xs font-medium text-primary">לכל הפרטים ←</span>
+        <span className="mt-2 text-xs font-medium text-primary">{event.eventType === "course" ? "כל מפגשי הסדרה ←" : "לכל הפרטים ←"}</span>
 
-        <div className="mt-5 space-y-2.5 text-sm text-foreground/75">
-          <div className="flex items-center gap-2">
+        <div className={cn("mt-5 space-y-2.5 text-sm text-foreground/75", homepage && "md:min-h-[100px]")}>
+          <div className="flex items-start gap-2">
             <CalendarIcon className="h-4 w-4 text-primary shrink-0" />
-            {event.endDate && event.endDate !== event.date ? (
+            {event.eventType === "course" ? (
+              <span><span className="block font-medium text-primary">{seriesSchedule(event)}</span>{format(d, "d.M.yy")}{event.endDate ? ` – ${format(parseISO(event.endDate), "d.M.yy")}` : ""}</span>
+            ) : event.endDate && event.endDate !== event.date ? (
               <span>
                 {format(d, "d בMMMM", { locale: he })} – {format(parseISO(event.endDate), "d בMMMM yyyy", { locale: he })}
                 {event.hebrewDate ? ` · ${event.hebrewDate}` : ""}
@@ -245,11 +247,12 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
           </div>
         ) : (
           <>
-            <div className="mt-5 grid grid-cols-2 gap-2 items-stretch">
+            <div className={cn("grid grid-cols-2 gap-2 items-stretch", homepage ? "mt-auto pt-5" : "mt-5")}>
               {event.earlyPrice != null ? (
                 <div
                   className={cn(
                     "rounded-xl p-3 text-center border h-full min-h-[88px] flex flex-col justify-center items-center",
+                    homepage && "h-[100px] justify-start pt-4",
                     earlyStillValid
                       ? "border-primary/30 bg-accent"
                       : "border-border bg-muted/40 opacity-60",
@@ -262,20 +265,20 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl p-3 text-center border border-dashed border-border/60 bg-muted/10 h-full min-h-[88px] flex flex-col justify-center items-center text-foreground/40">
+                <div className={cn("rounded-xl p-3 text-center border border-dashed border-border/60 bg-muted/10 h-full min-h-[88px] flex flex-col justify-center items-center text-foreground/40", homepage && "h-[100px] justify-start pt-4")}>
                   <div className="text-[11px] font-medium">רישום מוקדם</div>
-                  <div className="mt-0.5 text-sm">—</div>
+                  <div className={cn("mt-0.5 text-sm", homepage && "text-lg")}>—</div>
                 </div>
               )}
               {event.regularPrice != null ? (
-                <div className="rounded-xl p-3 text-center border border-border bg-muted/30 h-full min-h-[88px] flex flex-col justify-center items-center">
+                <div className={cn("rounded-xl p-3 text-center border border-border bg-muted/30 h-full min-h-[88px] flex flex-col justify-center items-center", homepage && "h-[100px] justify-start pt-4")}>
                   <div className="text-[11px] font-medium text-foreground/60">רישום רגיל</div>
                   <div className="mt-0.5 text-lg font-semibold text-foreground">₪{event.regularPrice}</div>
                 </div>
               ) : (
-                <div className="rounded-xl p-3 text-center border border-dashed border-border/60 bg-muted/10 h-full min-h-[88px] flex flex-col justify-center items-center text-foreground/40">
+                <div className={cn("rounded-xl p-3 text-center border border-dashed border-border/60 bg-muted/10 h-full min-h-[88px] flex flex-col justify-center items-center text-foreground/40", homepage && "h-[100px] justify-start pt-4")}>
                   <div className="text-[11px] font-medium">רישום רגיל</div>
-                  <div className="mt-0.5 text-sm">—</div>
+                  <div className={cn("mt-0.5 text-sm", homepage && "text-lg")}>—</div>
                 </div>
               )}
             </div>
