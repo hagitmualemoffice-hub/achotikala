@@ -15,6 +15,7 @@ import logo from "@/assets/logo-achoti-kala.png";
 import ExpandableText from "@/components/ExpandableText";
 import MagazinesStrip from "@/components/MagazinesStrip";
 import HomeUpcomingEvents from "@/components/HomeUpcomingEvents";
+import HomeNeedsStrip from "@/components/HomeNeedsStrip";
 import heroBg from "@/assets/hero-sisters.webp";
 import { FileText, Mic, CalendarDays, ArrowLeft } from "lucide-react";
 import lectureBg from "@/assets/woman-beach.webp";
@@ -493,6 +494,8 @@ const Index = () => {
       </section>
 
       <HomeUpcomingEvents />
+
+      <HomeNeedsStrip />
 
       {/* Power of Together section */}
       <section id="together" className="w-full pt-[3.9rem] pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-6 bg-background">

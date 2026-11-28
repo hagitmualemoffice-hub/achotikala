@@ -19,3 +19,4 @@
 - Use the shared WhatsApp dialog for event and system messages, keeping direct text opening and image download available independently of native sharing; browser share acceptance does not prove WhatsApp delivery.
 - Compose the enabled event brand logo above the cover in the preloaded WhatsApp file; both download and native share must use that same image without changing email or system-message output.
 - Derive homepage upcoming events from useEvents and eventSeries occurrences; share EventCard and EventDetailsDialog with the events page to keep presentation and registration consistent without duplicating records.
+- Add or change homepage initiative cards through the shared homeNeeds data structure; the strip and its popup render from it, so adding an initiative is a data edit rather than new UI code.
