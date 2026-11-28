@@ -68,7 +68,7 @@ export function welcomeInformationDraft(): CommunicationDraft {
 
 בין אם את רק מתחילה לברר ובין אם את כבר בתוך התהליך, את מוזמנת להכיר את המענים שלנו.
 
-[למידע נוסף על שימור פוריות ולמענים שלנו](https://achotikala.com/shimur-poriut)
+[למידע נוסף על שימור פוריות ולמענים שלנו](https://shimurporiut.com/)
 
 :::`,
   };

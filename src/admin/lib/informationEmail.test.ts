@@ -10,14 +10,14 @@ describe('information email delivery rules', () => {
   });
   it('fertility information links directly to the existing fertility page', () => {
     const buttons = informationBlocks(welcomeInformationDraft().body).filter(block => block.kind === 'button');
-    expect(buttons.map(block => block.href)).toEqual(['https://achotikala.com/#communities', 'https://achotikala.com/shimur-poriut']);
+    expect(buttons.map(block => block.href)).toEqual(['https://achotikala.com/#communities', 'https://shimurporiut.com/']);
     expect(informationBlocks(welcomeInformationDraft().body).filter(block => block.kind === 'link').map(block => block.href)).toEqual(['https://achotikala.com/']);
-    expect(buttons[2]?.pink).toBe(true);
+    expect(buttons[1]?.pink).toBe(true);
     expect(buttons[0]?.pink).toBe(false);
   });
   it('information links reject executable and non-web destinations', () => {
     expect(informationLink('javascript:alert(1)')).toBeNull();
     expect(informationLink('data:text/html,bad')).toBeNull();
-    expect(informationLink('https://achotikala.com/shimur-poriut')).toBe('https://achotikala.com/shimur-poriut');
+    expect(informationLink('https://shimurporiut.com/')).toBe('https://shimurporiut.com/');
   });
 });
