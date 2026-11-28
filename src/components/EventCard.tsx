@@ -41,7 +41,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
           {event.earlyPrice != null && <div className="rounded-xl border border-primary/30 bg-accent p-3 text-center"><p className="text-[11px] text-muted-foreground">רישום מוקדם</p><p className="text-lg font-semibold text-primary">₪{event.earlyPrice}</p></div>}
           {event.regularPrice != null && <div className="rounded-xl border border-border bg-muted/30 p-3 text-center"><p className="text-[11px] text-muted-foreground">רישום רגיל</p><p className="text-lg font-semibold text-foreground">₪{event.regularPrice}</p></div>}
         </div>}
-        <div className="mt-auto pt-2"><RegistrationButton event={event} /></div>
+        {!homepage && <div className="mt-auto pt-2"><RegistrationButton event={event} /></div>}
       </div>
     </article>;
   }
@@ -280,9 +280,9 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
               )}
             </div>
 
-            <div className="mt-auto pt-4">
+            {!homepage && <div className="mt-auto pt-4">
               <RegistrationButton event={event} />
-            </div>
+            </div>}
           </>
         )}
       </div>
