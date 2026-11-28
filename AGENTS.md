@@ -21,3 +21,4 @@
 - Derive homepage upcoming events from useEvents and eventSeries occurrences; share EventCard and EventDetailsDialog with the events page to keep presentation and registration consistent without duplicating records.
 - Add or change homepage initiative cards through the shared homeNeeds data structure; the strip and its popup render from it, so adding an initiative is a data edit rather than new UI code.
 - Select homepage blog cards from the newest-first published hook through homeBlogPosts; this preserves the personal-first rule without changing publication or loading behavior.
+- Share mailing-popup declaration validation through mailingSignupReady for both button state and submit guards; this prevents divergent validation without changing the existing subscription service.
