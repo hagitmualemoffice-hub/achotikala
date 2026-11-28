@@ -739,189 +739,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Leading projects section */}
-      <section id="projects" className="w-full pt-[3.9rem] pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-6 bg-background">
-        <div className="w-full md:w-[min(1100px,80%)] mx-auto" dir="rtl">
-          <div className="text-right mb-8 md:mb-12">
-            <h2 className="text-foreground text-[1.75rem] md:text-5xl font-light leading-tight">
-              פרויקטים מובילים
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
-            {([
-              {
-                title: "מרחב מחוללות",
-                body: "להיות, להתפתח להתחבר. מרחב חדשני וייחודי לרווקות חרדיות מעל גיל 28. פעילות אחת לשבועיים",
-                cta: "מפגשים קרובים",
-                href: "https://tickchak.co.il/96341",
-                chip: "pink",
-              },
-              {
-                title: "מפגשי לימוד ושיח",
-                body: 'קבוצות לימוד אינטימיות המאפשרות חיבור לעצמינו, אחת לשניה ולהקב"ה בתוך הרווקות. שיח פתוח ומחבר',
-                cta: "לעדכון על מפגשים",
-                action: "mailing" as const,
-                chip: "pink",
-              },
-              {
-                title: "יודעת- שימור פוריות",
-                body: "כל מה שאת רוצה לדעת על שימור פוריות. מידע יחודי טכני ורגשי ופודקאסט שיתנו לך כוח להמשיך קדימה",
-                cta: "לאתר יודעת",
-                href: "/shimur-poriut",
-                chip: "pink-light",
-              },
-              {
-                title: "יוצאות לאור",
-                body: "קבוצת כתיבה יצירתית. אתגרי כתיבה דו שבועיים, סדנאות מקצועיות תערוכות ומרחב וירטואלי",
-                cta: "הצטרפות לקבוצה",
-                href: "https://docs.google.com/forms/d/e/1FAIpQLSdCgow53IQwaMYGDKAJD1Cl9mDMGAgS-L8KuPbmgOO6qrreVA/viewform?usp=header",
-                chip: "rose",
-              },
-              {
-                title: "רווקה עצמאית",
-                body: "להיות רווקה זה מאתגר, להיות רווקה עצמאית זה עוד משהו. קהילה, סדנאות, הרצאות מקצועיות בועות עבודה ועוד",
-                cta: "הצטרפות לקבוצה",
-                href: "https://docs.google.com/forms/d/e/1FAIpQLSeGFIyBwG2Rr2IdxVXEsOjFdNwPLtuc9w6-qkuiMm1yZ0xumQ/viewform?usp=header",
-                chip: "peach",
-              },
-              {
-                title: "פסטיבל יחפות",
-                body: "ימי חוויה, הרצאות, יצירה ופעילות צפופה ואטרקטיבית. בזמנים מדויקים: חגים, חופשים ובין הזמנים",
-                cta: "אירועים קודמים",
-                href: "https://tickchak.co.il/88849",
-                chip: "purple",
-              },
-              {
-                title: "באות שבת",
-                body: "קבוצת חיבור לעצמינו ולשבת דרך פרשת שבוע. מייל עדכון שבועי, קבוצת שיתופים וקליגרפיה יצירתית",
-                cta: "הצטרפות לקבוצה",
-                href: "https://docs.google.com/forms/d/e/1FAIpQLSdd1MoWFEUsN4ZCRbDaWw2SaMv_3nCiIK0HmDeTiZR9B0E9zA/viewform?usp=header",
-                chip: "pink-light",
-              },
-              {
-                title: "לוח חיפוש דירות",
-                body: "פרסום שבועי של חיפושי דירות שותפות ופתיחת דירות חדשות. ככה תמצאי שותפות איכותיות מהקהילה",
-                cta: "פרסום חיפוש",
-                href: "https://docs.google.com/forms/d/e/1FAIpQLSf6UQnHyXDqwYhtO44idJ6BhZ5WvFI5iqIgJaMAxTohpGXzLw/viewform?usp=header",
-                chip: "peach",
-              },
-              {
-                title: "נותנות דרייב",
-                body: "מעטפת לך ולרכב שלך. קבוצות דחיפה להוצאת רשיון וקניית רכב, פרויקט ליווי נהיגה ומוסכית נשית",
-                cta: "תאום ליווי נהיגה",
-                href: "https://docs.google.com/spreadsheets/d/1hWf4yIua5LmvA8TgRQnHpm3GVhB8QqLLxwrKLFawEwI/edit?usp=sharing",
-                chip: "rose",
-              },
-            ] as Array<{ title: string; body: string; cta: string; href?: string; action?: "mailing"; chip: "pink" | "pink-light" | "rose" | "peach" | "purple" }>).map((p) => {
-              const chipStyles: Record<string, string> = {
-                pink: "bg-[hsl(343_70%_88%)] text-[hsl(343_55%_42%)]",
-                "pink-light": "bg-[hsl(340_60%_94%)] text-[hsl(343_55%_50%)]",
-                rose: "bg-[hsl(343_75%_92%)] text-[hsl(343_55%_45%)]",
-                peach: "bg-[hsl(20_70%_90%)] text-[hsl(15_55%_45%)]",
-                purple: "bg-[hsl(280_50%_92%)] text-[hsl(280_45%_45%)]",
-              };
-              return (
-                <div
-                  key={p.title}
-                  className="group relative bg-gradient-to-b from-card to-[hsl(var(--accent)/0.35)] rounded-2xl md:rounded-3xl shadow-[0_15px_45px_-15px_hsl(0_0%_0%_/_0.12)] px-6 md:px-7 pt-8 md:pt-9 pb-7 md:pb-8 text-right flex flex-col transition-all duration-500 ease-out hover:shadow-[0_25px_60px_-15px_hsl(var(--primary)/0.28)] hover:-translate-y-1.5 border border-primary/5"
-                >
-                  {/* Top accent line */}
-                  <div className="absolute top-0 right-8 h-1 w-12 bg-gradient-to-l from-primary to-[hsl(var(--primary-glow))] rounded-b-full" />
-
-                  <h3 className="text-foreground text-xl md:text-2xl font-bold leading-tight mb-3 md:mb-4">
-                    {p.title}
-                  </h3>
-
-                  {/* Subtle divider */}
-                  <div className="h-px w-8 bg-primary/30 mb-3 md:mb-4" />
-
-                  <p className="text-foreground/75 text-sm md:text-[15px] font-light leading-relaxed mb-5 md:mb-6 flex-1">
-                    {p.body}
-                  </p>
-
-                  <div className="flex justify-start">
-                    {p.action === "mailing" ? (
-                      <button
-                        onClick={() => setPopupOpen(true)}
-                        className={`px-5 py-2 rounded-full text-sm font-light transition-colors ${chipStyles[p.chip]}`}
-                      >
-                        {p.cta}
-                      </button>
-                    ) : p.href?.startsWith("/") ? (
-                      <Link
-                        to={p.href}
-                        className={`px-5 py-2 rounded-full text-sm font-light transition-colors ${chipStyles[p.chip]}`}
-                      >
-                        {p.cta}
-                      </Link>
-                    ) : (
-                      <a
-                        href={p.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`px-5 py-2 rounded-full text-sm font-light transition-colors ${chipStyles[p.chip]}`}
-                      >
-                        {p.cta}
-                      </a>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Core activity areas strip */}
-      <section id="activities" className="w-full pt-[3.9rem] pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-12">
-        <div className="w-full md:w-[min(1200px,80%)] mx-auto" dir="rtl">
-          <div className="bg-primary rounded-[28px] md:rounded-[36px] px-8 py-10 md:px-24 md:py-24">
-            <h2 className="text-right text-primary-foreground text-[1.75rem] md:text-5xl font-light leading-tight mb-8 md:mb-12">
-              תחומי פעילות מרכזיים
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-7 md:gap-6">
-              {[
-                {
-                  Icon: UserRound,
-                  title: "קהילת איכות",
-                  body: "מפגשים מגוונים, יצירת קשרים איכותיים קידום שידוכים הדדי",
-                },
-                {
-                  Icon: Gem,
-                  title: "התפתחות אישית",
-                  body: "מפגשים מקצועיים, נשיות ברווקות, הרצאות, מפגשי שיח",
-                },
-                {
-                  Icon: Heart,
-                  title: "שימור פוריות",
-                  body: "מידע, תמיכה רגשית פודקאסט, פרויקט תרופות, שינוי מדיניות",
-                },
-                {
-                  Icon: MessageCircleHeart,
-                  title: "העצמה רוחנית",
-                  body: "מפגשי לימוד, קבוצות לימוד וירטואליות, חיבור לשבתות וחגים",
-                },
-                {
-                  Icon: Rocket,
-                  title: "צמיחה מקצועית",
-                  body: "פיתוח עסקי ויזמות, קהילת עצמאיות, כלכלה נכונה",
-                },
-              ].map(({ Icon, title, body }) => (
-                <div key={title} className="text-center text-primary-foreground">
-                  <Icon className="mx-auto mb-3 md:mb-4" strokeWidth={1.25} style={{ width: 36, height: 36 }} />
-                  <h3 className="text-xl md:text-lg font-light mb-2 md:mb-3">{title}</h3>
-                  <p className="text-sm md:text-sm font-light leading-relaxed text-primary-foreground/90">
-                    {body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Testimonials section */}
       <section id="testimonials" className="w-full pt-[3.9rem] pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-6 bg-background">
         <div className="w-full md:w-[min(1100px,80%)] mx-auto" dir="rtl">
@@ -1119,6 +936,189 @@ const Index = () => {
       </section>
 
 
+
+      {/* Leading projects section */}
+      <section id="projects" className="w-full pt-[3.9rem] pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-6 bg-background">
+        <div className="w-full md:w-[min(1100px,80%)] mx-auto" dir="rtl">
+          <div className="text-right mb-8 md:mb-12">
+            <h2 className="text-foreground text-[1.75rem] md:text-5xl font-light leading-tight">
+              פרויקטים מובילים
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
+            {([
+              {
+                title: "מרחב מחוללות",
+                body: "להיות, להתפתח להתחבר. מרחב חדשני וייחודי לרווקות חרדיות מעל גיל 28. פעילות אחת לשבועיים",
+                cta: "מפגשים קרובים",
+                href: "https://tickchak.co.il/96341",
+                chip: "pink",
+              },
+              {
+                title: "מפגשי לימוד ושיח",
+                body: 'קבוצות לימוד אינטימיות המאפשרות חיבור לעצמינו, אחת לשניה ולהקב"ה בתוך הרווקות. שיח פתוח ומחבר',
+                cta: "לעדכון על מפגשים",
+                action: "mailing" as const,
+                chip: "pink",
+              },
+              {
+                title: "יודעת- שימור פוריות",
+                body: "כל מה שאת רוצה לדעת על שימור פוריות. מידע יחודי טכני ורגשי ופודקאסט שיתנו לך כוח להמשיך קדימה",
+                cta: "לאתר יודעת",
+                href: "/shimur-poriut",
+                chip: "pink-light",
+              },
+              {
+                title: "יוצאות לאור",
+                body: "קבוצת כתיבה יצירתית. אתגרי כתיבה דו שבועיים, סדנאות מקצועיות תערוכות ומרחב וירטואלי",
+                cta: "הצטרפות לקבוצה",
+                href: "https://docs.google.com/forms/d/e/1FAIpQLSdCgow53IQwaMYGDKAJD1Cl9mDMGAgS-L8KuPbmgOO6qrreVA/viewform?usp=header",
+                chip: "rose",
+              },
+              {
+                title: "רווקה עצמאית",
+                body: "להיות רווקה זה מאתגר, להיות רווקה עצמאית זה עוד משהו. קהילה, סדנאות, הרצאות מקצועיות בועות עבודה ועוד",
+                cta: "הצטרפות לקבוצה",
+                href: "https://docs.google.com/forms/d/e/1FAIpQLSeGFIyBwG2Rr2IdxVXEsOjFdNwPLtuc9w6-qkuiMm1yZ0xumQ/viewform?usp=header",
+                chip: "peach",
+              },
+              {
+                title: "פסטיבל יחפות",
+                body: "ימי חוויה, הרצאות, יצירה ופעילות צפופה ואטרקטיבית. בזמנים מדויקים: חגים, חופשים ובין הזמנים",
+                cta: "אירועים קודמים",
+                href: "https://tickchak.co.il/88849",
+                chip: "purple",
+              },
+              {
+                title: "באות שבת",
+                body: "קבוצת חיבור לעצמינו ולשבת דרך פרשת שבוע. מייל עדכון שבועי, קבוצת שיתופים וקליגרפיה יצירתית",
+                cta: "הצטרפות לקבוצה",
+                href: "https://docs.google.com/forms/d/e/1FAIpQLSdd1MoWFEUsN4ZCRbDaWw2SaMv_3nCiIK0HmDeTiZR9B0E9zA/viewform?usp=header",
+                chip: "pink-light",
+              },
+              {
+                title: "לוח חיפוש דירות",
+                body: "פרסום שבועי של חיפושי דירות שותפות ופתיחת דירות חדשות. ככה תמצאי שותפות איכותיות מהקהילה",
+                cta: "פרסום חיפוש",
+                href: "https://docs.google.com/forms/d/e/1FAIpQLSf6UQnHyXDqwYhtO44idJ6BhZ5WvFI5iqIgJaMAxTohpGXzLw/viewform?usp=header",
+                chip: "peach",
+              },
+              {
+                title: "נותנות דרייב",
+                body: "מעטפת לך ולרכב שלך. קבוצות דחיפה להוצאת רשיון וקניית רכב, פרויקט ליווי נהיגה ומוסכית נשית",
+                cta: "תאום ליווי נהיגה",
+                href: "https://docs.google.com/spreadsheets/d/1hWf4yIua5LmvA8TgRQnHpm3GVhB8QqLLxwrKLFawEwI/edit?usp=sharing",
+                chip: "rose",
+              },
+            ] as Array<{ title: string; body: string; cta: string; href?: string; action?: "mailing"; chip: "pink" | "pink-light" | "rose" | "peach" | "purple" }>).map((p) => {
+              const chipStyles: Record<string, string> = {
+                pink: "bg-[hsl(343_70%_88%)] text-[hsl(343_55%_42%)]",
+                "pink-light": "bg-[hsl(340_60%_94%)] text-[hsl(343_55%_50%)]",
+                rose: "bg-[hsl(343_75%_92%)] text-[hsl(343_55%_45%)]",
+                peach: "bg-[hsl(20_70%_90%)] text-[hsl(15_55%_45%)]",
+                purple: "bg-[hsl(280_50%_92%)] text-[hsl(280_45%_45%)]",
+              };
+              return (
+                <div
+                  key={p.title}
+                  className="group relative bg-gradient-to-b from-card to-[hsl(var(--accent)/0.35)] rounded-2xl md:rounded-3xl shadow-[0_15px_45px_-15px_hsl(0_0%_0%_/_0.12)] px-6 md:px-7 pt-8 md:pt-9 pb-7 md:pb-8 text-right flex flex-col transition-all duration-500 ease-out hover:shadow-[0_25px_60px_-15px_hsl(var(--primary)/0.28)] hover:-translate-y-1.5 border border-primary/5"
+                >
+                  {/* Top accent line */}
+                  <div className="absolute top-0 right-8 h-1 w-12 bg-gradient-to-l from-primary to-[hsl(var(--primary-glow))] rounded-b-full" />
+
+                  <h3 className="text-foreground text-xl md:text-2xl font-bold leading-tight mb-3 md:mb-4">
+                    {p.title}
+                  </h3>
+
+                  {/* Subtle divider */}
+                  <div className="h-px w-8 bg-primary/30 mb-3 md:mb-4" />
+
+                  <p className="text-foreground/75 text-sm md:text-[15px] font-light leading-relaxed mb-5 md:mb-6 flex-1">
+                    {p.body}
+                  </p>
+
+                  <div className="flex justify-start">
+                    {p.action === "mailing" ? (
+                      <button
+                        onClick={() => setPopupOpen(true)}
+                        className={`px-5 py-2 rounded-full text-sm font-light transition-colors ${chipStyles[p.chip]}`}
+                      >
+                        {p.cta}
+                      </button>
+                    ) : p.href?.startsWith("/") ? (
+                      <Link
+                        to={p.href}
+                        className={`px-5 py-2 rounded-full text-sm font-light transition-colors ${chipStyles[p.chip]}`}
+                      >
+                        {p.cta}
+                      </Link>
+                    ) : (
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`px-5 py-2 rounded-full text-sm font-light transition-colors ${chipStyles[p.chip]}`}
+                      >
+                        {p.cta}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Core activity areas strip */}
+      <section id="activities" className="w-full pt-[3.9rem] pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-12">
+        <div className="w-full md:w-[min(1200px,80%)] mx-auto" dir="rtl">
+          <div className="bg-primary rounded-[28px] md:rounded-[36px] px-8 py-10 md:px-24 md:py-24">
+            <h2 className="text-right text-primary-foreground text-[1.75rem] md:text-5xl font-light leading-tight mb-8 md:mb-12">
+              תחומי פעילות מרכזיים
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-7 md:gap-6">
+              {[
+                {
+                  Icon: UserRound,
+                  title: "קהילת איכות",
+                  body: "מפגשים מגוונים, יצירת קשרים איכותיים קידום שידוכים הדדי",
+                },
+                {
+                  Icon: Gem,
+                  title: "התפתחות אישית",
+                  body: "מפגשים מקצועיים, נשיות ברווקות, הרצאות, מפגשי שיח",
+                },
+                {
+                  Icon: Heart,
+                  title: "שימור פוריות",
+                  body: "מידע, תמיכה רגשית פודקאסט, פרויקט תרופות, שינוי מדיניות",
+                },
+                {
+                  Icon: MessageCircleHeart,
+                  title: "העצמה רוחנית",
+                  body: "מפגשי לימוד, קבוצות לימוד וירטואליות, חיבור לשבתות וחגים",
+                },
+                {
+                  Icon: Rocket,
+                  title: "צמיחה מקצועית",
+                  body: "פיתוח עסקי ויזמות, קהילת עצמאיות, כלכלה נכונה",
+                },
+              ].map(({ Icon, title, body }) => (
+                <div key={title} className="text-center text-primary-foreground">
+                  <Icon className="mx-auto mb-3 md:mb-4" strokeWidth={1.25} style={{ width: 36, height: 36 }} />
+                  <h3 className="text-xl md:text-lg font-light mb-2 md:mb-3">{title}</h3>
+                  <p className="text-sm md:text-sm font-light leading-relaxed text-primary-foreground/90">
+                    {body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* About / Founder section */}
       <section id="about-me" className="w-full bg-background pt-0 pb-[3.25rem] md:pt-[6.5rem] md:pb-16 px-[42px] md:px-6">
