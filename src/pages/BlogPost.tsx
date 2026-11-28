@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, Share2, DoorOpen, Sprout, Footprints, Heart, BookOpen, LucideIcon } from "lucide-react";
-import { blogPosts, getPostBySlug } from "@/data/blogPosts";
-import { useDbPosts } from "@/hooks/useDbPosts";
+import { blogPosts } from "@/data/blogPosts";
+import { useDbPostsState } from "@/hooks/useDbPosts";
 import SiteHeader from "@/components/SiteHeader";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import logo from "@/assets/logo-achoti-kala.png";
@@ -15,11 +15,20 @@ const postIcons: Record<string, LucideIcon> = {
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const dbPosts = useDbPosts();
+  const { posts: dbPosts, loading } = useDbPostsState();
   const dbPost = dbPosts.find((p) => p.slug === slug);
   const staticPost = blogPosts.find((p) => p.slug === slug);
-  const post = dbPost ?? staticPost ?? getPostBySlug(slug);
+  const post = loading ? undefined : dbPost ?? staticPost;
   const PostIcon = (slug && postIcons[slug]) || BookOpen;
+  if (!post) {
+    return <div className="min-h-screen bg-background pb-20" dir="rtl">
+      <SiteHeader />
+      <main className="max-w-3xl mx-auto px-6 pt-32 pb-16">
+        {loading ? <div role="status" aria-label="טוענת פוסט" className="space-y-6"><div className="h-64 rounded-lg bg-muted animate-pulse motion-reduce:animate-none" /><div className="h-10 rounded bg-muted animate-pulse motion-reduce:animate-none" /><div className="h-40 rounded bg-muted animate-pulse motion-reduce:animate-none" /></div> : <><h1 className="text-2xl text-foreground mb-6">הפוסט לא נמצא</h1><Link to="/blog" className="text-primary">חזרה לבלוג</Link></>}
+      </main>
+      <MobileBottomNav />
+    </div>;
+  }
   const relatedPosts = [...dbPosts, ...blogPosts].filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (

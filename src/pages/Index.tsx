@@ -155,12 +155,6 @@ const lectureCards: LectureCard[] = [
   },
 ];
 
-const blogPosts = [
-  allBlogPosts.find((p) => p.section === "torim"),
-  allBlogPosts.find((p) => p.section === "shirim"),
-  allBlogPosts.filter((p) => p.section === "torim")[1] ?? allBlogPosts.find((p) => p.section === "tochen"),
-].filter(Boolean) as typeof allBlogPosts;
-
 const topNav = [
   { label: "אודות", href: "#about" },
   { label: "פעילות", href: "#activities" },
@@ -276,6 +270,8 @@ const HeroQuickLinksCard = ({
 };
 
 const Index = () => {
+  const { posts: currentPosts, loading: postsLoading } = useDbPostsState();
+  const blogPosts = currentPosts.slice(0, 3);
   const [popupOpen, setPopupOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTab, setContactTab] = useState<ContactTab>("general");
@@ -570,6 +566,7 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {postsLoading && Array.from({ length: 3 }, (_, i) => <div key={i} aria-busy="true" aria-label="טוענת פוסטים" className="h-80 rounded-lg bg-muted animate-pulse motion-reduce:animate-none" />)}
             {blogPosts.map((post) => (
               <Link
                 to={`/blog/${post.slug}`}

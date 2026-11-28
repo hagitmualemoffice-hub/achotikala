@@ -42,6 +42,10 @@ type Row = {
   created_at: string;
 };
 
+const newestFirst = <T extends Row,>(rows: T[]): T[] => [...rows].sort((a, b) =>
+  new Date(b.publish_at ?? b.created_at).getTime() - new Date(a.publish_at ?? a.created_at).getTime(),
+);
+
 const mapRow = (row: Row): BlogPostData => {
   const html = offlineMediaHtml(row.content_html ?? "");
   const section = sectionFor(row.category_slug);
@@ -84,7 +88,7 @@ export const useDbPostsState = () => {
       // Covers blog columns and songs (שירים) — both live in blog_posts.
       // Order: live → last live cache → baked snapshot; failures are silent.
       const visible = (rows: (Row & { status?: string })[]) =>
-        rows
+        newestFirst(rows)
           .filter((r) => r.status === undefined || r.status === "published")
           .filter((r) => !r.publish_at || new Date(r.publish_at).getTime() <= Date.now())
           .map(mapRow);
@@ -119,7 +123,7 @@ export const useDbPostsState = () => {
         .order("created_at", { ascending: false });
       if (!active || error || !data) return;
       setPosts(
-        (data as Row[])
+        newestFirst(data as Row[])
           .filter((r) => !r.publish_at || new Date(r.publish_at).getTime() <= now)
           .map(mapRow),
       );

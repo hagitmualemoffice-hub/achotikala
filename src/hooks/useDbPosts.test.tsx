@@ -26,4 +26,14 @@ describe("blog request lifecycle", () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.posts).toEqual([]);
   });
+  it("orders newly published posts ahead of older posts regardless of creation date", async () => {
+    mocks.request.mockResolvedValue({ data: [
+      { id: "old", slug: "old", title: "Old", created_at: "2026-11-27", publish_at: "2026-11-10" },
+      { id: "new", slug: "new", title: "New", created_at: "2026-10-01", publish_at: "2026-11-28" },
+      { id: "future", slug: "future", title: "Future", created_at: "2026-11-28", publish_at: "2099-01-01" },
+    ], error: null });
+    const { result } = renderHook(() => useDbPostsState());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.posts.map((post) => post.slug)).toEqual(["new", "old"]);
+  });
 });

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Show three latest published posts on the homepage by publication date and stop unrelated default articles flashing on individual post pages; verified real latest slugs, delayed loading without old content, correct article read-back and missing-post state; three lifecycle/order tests passed. Offline remains blocked by the existing incomplete release tasks below.
+
 - [x] Share event cards between homepage and events page, hide homepage winter-course badge/title suffix and display existing prices including ₪220 for the course; verified three cards at 942/390, course detail dialog and no page errors; five date tests passed. Offline remains blocked by the existing incomplete release tasks below.
 
 - [x] Move the magazine immediately before the podcast and show three nearest upcoming events before the homepage benefits section; verified at 942px and 390px, three real events, event anchors and all-events navigation, no overflow; five date/recurrence tests passed. Offline distribution remains blocked by the existing incomplete release tasks below; no offline files changed.
