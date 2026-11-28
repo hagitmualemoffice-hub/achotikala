@@ -1,8 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { canBroadcastCommunication, informationBlocks, informationLink, isInboundWelcome } from '../../../supabase/functions/_shared/informationEmail';
 import { welcomeInformationDraft } from './welcomeInformation';
+import { initialSystemCommunication, newSystemCommunication } from './eventCommunication';
 
 describe('information email delivery rules', () => {
+  it('opens a broadcast-ready empty campaign when only the welcome is saved', () => {
+    const draft = initialSystemCommunication([welcomeInformationDraft()]);
+    expect(draft.message_kind).toBe('announcement');
+    expect(draft.body).toBe('');
+    expect(draft.id).toBeUndefined();
+    expect(canBroadcastCommunication(draft)).toBe(true);
+  });
+  it('opens the latest regular system message instead of a newer personal welcome', () => {
+    const regular = { ...newSystemCommunication(), id: 'regular', subject: 'עדכון לחברות' };
+    expect(initialSystemCommunication([welcomeInformationDraft(), regular]).id).toBe('regular');
+  });
+  it('starts each new system email with website audience and no prior send identity', () => {
+    const draft = newSystemCommunication();
+    expect(draft.communication_kind).toBe('system');
+    expect(draft.audience).toBe('website');
+    expect(draft.id).toBeUndefined();
+    expect(draft.planned_at).toBeNull();
+  });
   it('the requested initiated-email welcome is not eligible for mailing-list delivery', () => {
     expect(isInboundWelcome(welcomeInformationDraft())).toBe(true);
     expect(canBroadcastCommunication(welcomeInformationDraft())).toBe(false);

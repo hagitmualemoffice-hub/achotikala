@@ -1,4 +1,4 @@
-import { informationBlocks } from '../../../supabase/functions/_shared/informationEmail';
+import { informationBlocks, isInboundWelcome } from '../../../supabase/functions/_shared/informationEmail';
 import { safeRegistrationHref, registrationLabel } from '../../../supabase/functions/_shared/registration';
 export { registrationLabel };
 
@@ -21,6 +21,15 @@ export type CommunicationDraft = {
   message_kind: string;
   planned_at: string | null;
 };
+
+/** A new campaign must never inherit the welcome-only delivery restriction. */
+export function newSystemCommunication(): CommunicationDraft {
+  return { event_id: null, communication_kind: 'system', cover_image: '', subject: '', title: '', body: '', registration_url: '', brand_logo_url: '', show_brand_logo: true, extra_logos: [], audience: 'website', google_label: '', message_kind: 'announcement', planned_at: null };
+}
+
+export function initialSystemCommunication(history: CommunicationDraft[]): CommunicationDraft {
+  return history.find(item => !isInboundWelcome(item)) ?? newSystemCommunication();
+}
 
 export function tickchakLink(value: string): boolean {
   try {

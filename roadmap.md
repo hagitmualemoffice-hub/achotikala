@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Fix system-message entry to open the latest broadcast-ready announcement or an empty new mailing instead of the personal welcome; add explicit new-mail and personal-welcome actions and label saved drafts by delivery type. Eighteen tests passed; authenticated real draft save/reload and confirmation for 313 of 626 recipients verified, then canceled; temporary draft deleted and zero page errors. Welcome-only restrictions and the disabled automatic reply unchanged; no email sent. Admin-only change; offline distribution remains blocked by the existing CDN limit below.
+
 - [x] Switch off the welcome automatic reply at Hagit's request: she now answers incoming mail herself with a Gmail template. The 30-minute scheduler job was unscheduled and verified absent; the reply function and its once-per-conversation log stay in place so it can be re-enabled on request. Never run both at once.
 
 - [x] Add the supplied fertility introduction and gentle flower to the welcome email; unify information-card heading fonts. Saved draft read-back and authenticated preview verified: both paragraphs visible, card heading/body use Heebo/Arial, flower and pink section render cleanly. Six tests passed; shared Gmail senders and automatic reply redeployed. No email sent or offline files changed.

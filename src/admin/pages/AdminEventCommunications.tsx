@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { default as WhatsappShare } from "@/admin/components/WhatsappShare";
 import { uploadToMedia } from "@/admin/lib/media";
-import { registrationHref, registrationLabel, whatsappMessage, bodyToHtml, plannedInstant, type CommunicationDraft } from "@/admin/lib/eventCommunication";
+import { registrationHref, registrationLabel, whatsappMessage, bodyToHtml, plannedInstant, initialSystemCommunication, newSystemCommunication, type CommunicationDraft } from "@/admin/lib/eventCommunication";
 import type { DbRow } from "@/hooks/useEvents";
 import InformationEmailPreview from "@/admin/components/InformationEmailPreview";
 import { welcomeInformationDraft } from "@/admin/lib/welcomeInformation";
@@ -90,7 +90,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
         if (result.error) { setFailed(true); toast.error(result.error.message); return; }
         const existing = (result.data ?? []) as unknown as CommunicationDraft[];
         setHistory(existing);
-        setDraft(existing[0] ?? { event_id: null, communication_kind: "system", cover_image: "", subject: "", title: "", body: "", registration_url: "", brand_logo_url: "", show_brand_logo: true, extra_logos: [], audience: "website", google_label: "", message_kind: "announcement", planned_at: null });
+        setDraft(initialSystemCommunication(existing));
       });
     } else if (id) {
       Promise.all([
@@ -214,12 +214,12 @@ export default function AdminEventCommunications({ system = false }: { system?: 
   return <div dir="rtl" className="space-y-6">
     <header className="flex flex-wrap items-center justify-between gap-3">
       <div><Button asChild variant="ghost" size="sm"><Link to={system ? "/admin" : "/admin/events"}><ArrowRight className="h-4 w-4" />{system ? "לוח בקרה" : "אירועים"}</Link></Button><h1 className="text-2xl font-medium">{system ? "מיילי מידע והודעות מערכת" : "פרסום ותזכורות"}</h1>{event && <p className="text-sm text-muted-foreground">{event.title}</p>}</div>
-      <div className="flex flex-wrap gap-2">{system && <Button variant="outline" disabled={busy} onClick={() => { setDraft(welcomeInformationDraft()); setStatus(null); setDirty(true); }}>מייל היכרות</Button>}<Button variant="outline" disabled={busy} onClick={() => { setStatus(null); setDraft({ ...draft, id: undefined, system_post_id: null, published_at: null, ...(system ? { subject: "", title: "", body: "", cover_image: "", message_kind: "announcement" } : {}), planned_at: null }); }}><Plus className="h-4 w-4 me-2" />{system ? "מייל מידע חדש" : "הודעה נוספת"}</Button></div>
+      <div className="flex flex-wrap gap-2"><Button variant={system ? "default" : "outline"} disabled={busy} onClick={() => { setStatus(null); setDirty(false); setDraft(system ? newSystemCommunication() : { ...draft, id: undefined, system_post_id: null, published_at: null, planned_at: null }); }}><Plus className="h-4 w-4 me-2" />{system ? "מייל חדש לתפוצה" : "הודעה נוספת"}</Button>{system && <Button variant="outline" disabled={busy} onClick={() => { setDraft(history.find(item => isInboundWelcome(item)) ?? welcomeInformationDraft()); setStatus(null); }}>מייל היכרות אישי</Button>}</div>
     </header>
-    {inboundWelcome && <p role="status" className="border-s-4 border-primary bg-accent p-4 text-sm leading-relaxed">מייל היכרות למי שפנתה במייל מיוזמתה בלבד. לא נשלח לנרשמות באתר או לתפוצה. המענה האוטומטי טרם הופעל — ממתין לחיבור כתובת המייל המקבלת.</p>}
+    {inboundWelcome && <div role="status" className="space-y-3 border-s-4 border-primary bg-accent p-4 text-sm leading-relaxed"><p>מייל ההיכרות שמור למענה אישי. המענה האוטומטי באתר כבוי.</p><Button variant="outline" disabled={busy} onClick={() => { setDraft(newSystemCommunication()); setStatus(null); }}>פתיחת מייל חדש לתפוצה</Button></div>}
     <div className="grid gap-8 lg:grid-cols-2">
       <section className="min-w-0 space-y-5">
-        {history.length > 0 && <div className="space-y-2"><Label>טיוטות שמורות</Label><Select value={draft.id ?? "new"} onValueChange={value => { const item = history.find(item => item.id === value); if (item) setDraft(item); }}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="new">הודעה חדשה</SelectItem>{history.map(item => <SelectItem key={item.id} value={item.id ?? ""}>{item.subject}</SelectItem>)}</SelectContent></Select></div>}
+        {history.length > 0 && <div className="space-y-2"><Label htmlFor="saved-communication">טיוטות שמורות</Label><Select disabled={busy} value={draft.id ?? "new"} onValueChange={value => { if (value === "new" && system) { setDraft(newSystemCommunication()); setStatus(null); return; } const item = history.find(item => item.id === value); if (item) setDraft(item); }}><SelectTrigger id="saved-communication"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="new">{system ? "מייל חדש לתפוצה" : "הודעה חדשה"}</SelectItem>{history.map(item => <SelectItem key={item.id} value={item.id ?? ""}>{item.subject}{system && (isInboundWelcome(item) ? " — מענה אישי" : " — לתפוצה")}</SelectItem>)}</SelectContent></Select></div>}
         {!system && <div className="space-y-2"><Label htmlFor="message-kind">סוג הודעה</Label><Select value={draft.message_kind} onValueChange={message_kind => change({ message_kind })}><SelectTrigger id="message-kind"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="announcement">פרסום האירוע</SelectItem><SelectItem value="early_end">סיום הרשמה מוקדמת</SelectItem><SelectItem value="update">עדכון נוסף</SelectItem></SelectContent></Select></div>}
         <div className="space-y-2"><Label htmlFor="email-subject">נושא המייל</Label><Input id="email-subject" maxLength={255} value={draft.subject} onChange={e => change({ subject: e.target.value })} /></div>
         <div className="space-y-2"><Label htmlFor="message-title">כותרת בהודעה</Label><Input id="message-title" maxLength={system ? 80 : 500} value={draft.title} onChange={e => change({ title: e.target.value })} /></div>
