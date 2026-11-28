@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Share event cards between homepage and events page, hide homepage winter-course badge/title suffix and display existing prices including ₪220 for the course; verified three cards at 942/390, course detail dialog and no page errors; five date tests passed. Offline remains blocked by the existing incomplete release tasks below.
+
 - [x] Move the magazine immediately before the podcast and show three nearest upcoming events before the homepage benefits section; verified at 942px and 390px, three real events, event anchors and all-events navigation, no overflow; five date/recurrence tests passed. Offline distribution remains blocked by the existing incomplete release tasks below; no offline files changed.
 
 - [ ] Fix the desktop WhatsApp send so it looks like the email: WhatsApp on the computer currently opens with the text only, while the logo+cover picture sits behind a separate download. Make the branded picture reach the conversation in one obvious action (pending Batya's answer on which part looks wrong).
