@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Move the magazine immediately before the podcast and show three nearest upcoming events before the homepage benefits section; verified at 942px and 390px, three real events, event anchors and all-events navigation, no overflow; five date/recurrence tests passed. Offline distribution remains blocked by the existing incomplete release tasks below; no offline files changed.
+
 - [ ] Fix the desktop WhatsApp send so it looks like the email: WhatsApp on the computer currently opens with the text only, while the logo+cover picture sits behind a separate download. Make the branded picture reach the conversation in one obvious action (pending Batya's answer on which part looks wrong).
 
 - [x] Add supplied Vayetze personal post in full (14 paragraphs, exact text verified), summary subtitle, 253KB pink watercolor WebP asset and homepage shortcut. Verified CMS save/read-back, desktop/mobile shortcut navigation, complete article, cover decode and no page errors. Offline distribution remains blocked by the existing snapshot/CDN release issues below; no offline files or release commands changed/run.
