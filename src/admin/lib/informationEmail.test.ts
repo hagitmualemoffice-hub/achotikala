@@ -10,7 +10,8 @@ describe('information email delivery rules', () => {
   });
   it('fertility information links directly to the existing fertility page', () => {
     const buttons = informationBlocks(welcomeInformationDraft().body).filter(block => block.kind === 'button');
-    expect(buttons.map(block => block.href)).toEqual(['https://achotikala.com/#communities', 'https://achotikala.com/', 'https://achotikala.com/shimur-poriut']);
+    expect(buttons.map(block => block.href)).toEqual(['https://achotikala.com/#communities', 'https://achotikala.com/shimur-poriut']);
+    expect(informationBlocks(welcomeInformationDraft().body).filter(block => block.kind === 'link').map(block => block.href)).toEqual(['https://achotikala.com/']);
     expect(buttons[2]?.pink).toBe(true);
     expect(buttons[0]?.pink).toBe(false);
   });

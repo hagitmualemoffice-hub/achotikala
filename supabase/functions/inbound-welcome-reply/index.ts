@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
       body: String(draft.body ?? ''),
       registrationHref: '',
       logoHtml,
-      coverUrl: '',
+      coverUrl: /^https:\/\/[^\s"']+$/.test(String(draft.cover_image ?? '')) ? String(draft.cover_image) : '',
       event: {},
       information: true,
     });
