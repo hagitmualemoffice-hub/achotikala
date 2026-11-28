@@ -10,7 +10,7 @@
   .need-tint-peach { --need-tint: var(--need-peach); --need-ink: var(--need-peach-ink); }
   .need-tint-lilac { --need-tint: var(--need-lilac); --need-ink: var(--need-lilac-ink); }
   .need-card, .need-card:hover {
-    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--need-tint) / 0.55));
+    background: hsl(var(--card));
   }
   .need-card-icon { background: hsl(var(--need-tint)); color: hsl(var(--need-ink)); }
   .need-card-accent { background: hsl(var(--need-ink) / 0.65); }
@@ -57,6 +57,8 @@
 
     --shadow-soft: 0 10px 40px -10px hsl(0 0% 0% / 0.08);
     --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.12);
+    --shadow-project: 0 15px 45px -15px hsl(0 0% 0% / 0.12);
+    --shadow-project-hover: 0 25px 60px -15px hsl(var(--primary) / 0.28);
     --popup-surface: linear-gradient(180deg, hsl(var(--accent) / 0.36) 0, hsl(var(--card)) 112px);
 
     --destructive: 0 84.2% 60.2%;

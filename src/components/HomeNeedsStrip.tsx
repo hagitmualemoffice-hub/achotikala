@@ -24,9 +24,9 @@ function NeedCard({ need, index, onOpen }: { need: HomeNeed; index: number; onOp
         needTints[index % needTints.length],
         "rounded-2xl md:rounded-3xl border border-primary/5",
         "px-6 md:px-7 pt-8 md:pt-9 pb-6 md:pb-7",
-        "shadow-[var(--shadow-soft)]",
+        "[box-shadow:var(--shadow-project)]",
         "transition-all duration-500 ease-out",
-        "hover:-translate-y-1.5 hover:shadow-[var(--shadow-card)]",
+        "hover:-translate-y-1.5 hover:[box-shadow:var(--shadow-project-hover)]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "animate-in fade-in-0 slide-in-from-bottom-4 duration-500 motion-reduce:animate-none",
       )}
