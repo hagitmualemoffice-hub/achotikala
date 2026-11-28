@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Release the current site offline: refresh live content, build, pack, local/fresh runtime verification, both GitHub/CDN channels, rebuild installer, replace and verify all four fixed Drive downloads, and rev13/rev14 upgrades; stop at the first failed verification.
+- [ ] Complete offline v23 release: refreshed 44 events/30 posts/33 images, built/packed and locally verified 487 unique parts; file:// fresh install loaded current homepage/Vayetze with network blocked and no runtime errors. Published both GitHub channels with 609 blob hashes verified before activation; primary jsDelivr manifest.js/json and all 487 parts byte-exact. STOPPED at legacy jsDelivr HTTP 403: repository exceeds its 50MB package limit. Four Drive files unchanged; post-CDN installer rebuild, Drive replacement/public download verification and actual rev13/rev14 upgrades not performed. Blocker: the legacy repository must fit jsDelivr's limit without changing the existing launcher/chunk/manifest format.
 
 - [x] Refine homepage need names/tints, normalize course cover height, keep latest personal post first with song summaries, and replace medicine/matchmaking/business/Shabbat popup photos (69–119KB WebP, no women in matchmaking/business). Six tests passed; real desktop/mobile cards, four dialogs, Vayetze first on right, all three event covers at 192px, no overflow/page errors and build OK verified. Not published; offline release still depends on the existing snapshot/CDN blockers below.
 
