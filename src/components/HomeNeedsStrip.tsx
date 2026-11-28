@@ -106,7 +106,7 @@ export default function HomeNeedsStrip() {
               className="rounded-full px-8"
               onClick={() => setExpanded((previous) => !previous)}
             >
-              {expanded ? "הציגי פחות" : "לכל המענים שלנו"}
+              {expanded ? "הציגי פחות" : "לעוד מענים שלנו"}
               {!expanded && <ArrowLeft className="ms-2 h-4 w-4" />}
             </Button>
           </div>
