@@ -2963,6 +2963,27 @@ export type Database = {
         }
         Relationships: []
       }
+      inbound_welcome_replies: {
+        Row: {
+          message_id: string
+          replied_at: string
+          sender_email: string
+          thread_id: string | null
+        }
+        Insert: {
+          message_id: string
+          replied_at?: string
+          sender_email: string
+          thread_id?: string | null
+        }
+        Update: {
+          message_id?: string
+          replied_at?: string
+          sender_email?: string
+          thread_id?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           created_at: string

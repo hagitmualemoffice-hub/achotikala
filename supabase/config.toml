@@ -27,3 +27,6 @@ verify_jwt = true
 
 [functions.community-space-digest]
 verify_jwt = false
+
+[functions.inbound-welcome-reply]
+verify_jwt = false

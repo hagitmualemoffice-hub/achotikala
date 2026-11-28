@@ -246,6 +246,13 @@
       "when": 1795902166667,
       "tag": "0034_allow_initiated_welcome_draft",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1795902645756,
+      "tag": "0035_inbound_welcome_reply",
+      "breakpoints": true
     }
   ]
 }
