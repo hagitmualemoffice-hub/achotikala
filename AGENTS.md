@@ -23,3 +23,4 @@
 - Select homepage blog cards from the newest-first published hook through homeBlogPosts; this preserves the personal-first rule without changing publication or loading behavior.
 - Share mailing-popup declaration validation through mailingSignupReady for both button state and submit guards; this prevents divergent validation without changing the existing subscription service.
 - Render information emails through the existing event email shell with escaped structured blocks; use one shared inbound-welcome predicate to block broadcast delivery and never wire this template to website signup. This prevents duplicate email systems and unintended recipients.
+- Keep the welcome mailbox on its own connection and answer it through a claim-before-send log table, so event sends keep their own credentials and no incoming message is ever answered twice.
