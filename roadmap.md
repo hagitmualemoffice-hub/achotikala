@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Refine homepage need names/tints, normalize course cover height, keep latest personal post first with song summaries, and replace medicine/matchmaking/business/Shabbat popup photos (69–119KB WebP, no women in matchmaking/business). Six tests passed; real desktop/mobile cards, four dialogs, Vayetze first on right, all three event covers at 192px, no overflow/page errors and build OK verified. Not published; offline release still depends on the existing snapshot/CDN blockers below.
+
 - [x] Homepage "מה את צריכה היום?" needs strip below upcoming events: six featured cards, expandable to eleven, per-need popup and "ספרי לנו" closing area. Tailored popup images created for ליווי בנהיגה and קהילת העצמאיות (52KB and 72KB WebP). Verified 6 cards then 11 after expansion, closing area, popup with image, Escape/X close, contact popup, mobile single column; four data tests passed and build OK.
 
 - [x] Show three latest published posts on the homepage by publication date and stop unrelated default articles flashing on individual post pages; verified real latest slugs, delayed loading without old content, correct article read-back and missing-post state; three lifecycle/order tests passed. Offline remains blocked by the existing incomplete release tasks below.

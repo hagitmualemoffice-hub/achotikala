@@ -15,15 +15,15 @@ import {
 
 import coffeeFlowers from "@/assets/popup-coffee-flowers.jpg";
 import birds from "@/assets/popup-birds.jpg";
-import openBook from "@/assets/workshop-atmosphere.jpg";
 import cafeTable from "@/assets/popup-turquoise-coffee.jpg";
 import homeSofa from "@/assets/host-coffee-sofa.jpg";
-import womanPortrait from "@/assets/popup-audience-libi.jpg";
 import handsFlowers from "@/assets/liba-hero.jpg";
 import seed from "@/assets/fertility-post-seed.jpg";
 import drivingPhoto from "@/assets/needs-driving-accompaniment.webp";
-import selfEmployedPhoto from "@/assets/needs-self-employed.webp";
-import fridgeKeeperAsset from "@/assets/fridge-keeper.png.asset.json";
+import selfEmployedPhoto from "@/assets/needs-business-desk.webp";
+import matchmakingPhoto from "@/assets/needs-matchmaking-table.webp";
+import medicinePhoto from "@/assets/needs-medicine-care.webp";
+import shabbatPhoto from "@/assets/needs-shabbat-table.webp";
 
 export type HomeNeedContact = {
   whatsapp?: string;
@@ -120,8 +120,8 @@ export const homeNeeds: HomeNeed[] = [
     cta: "לבדיקת האפשרויות",
     to: "/medicine-fridge",
     icon: Pill,
-    image: fridgeKeeperAsset.url,
-    imageAlt: "מקרר התרופות השיתופי",
+    image: medicinePhoto,
+    imageAlt: "נרתיק קירור ואריזות תרופות לצד פרחים ורודים",
     popupIntro:
       "מקרר התרופות השיתופי מחבר בין נשים שיש להן תרופות לשימור פוריות שלא בשימוש, לנשים שצריכות אותן.",
     popupParagraphs: [
@@ -157,8 +157,8 @@ export const homeNeeds: HomeNeed[] = [
     cta: "הצטרפי לבאר",
     to: "/liba/baar",
     icon: Droplets,
-    image: womanPortrait,
-    imageAlt: "אישה עומדת ליד חלון מואר",
+    image: matchmakingPhoto,
+    imageAlt: "שולחן זוגי עם שתי כוסות ופרחים ורודים, ללא אנשים",
     popupIntro:
       "הבאר היא קהילת השידוכים של אחותי כלה — מקום שבו נשים מכירות, מביאות הצעות ומחזיקות זו את זו בתהליך.",
     popupParagraphs: [
@@ -211,7 +211,7 @@ export const homeNeeds: HomeNeed[] = [
     href: SELF_EMPLOYED_FORM,
     icon: Briefcase,
     image: selfEmployedPhoto,
-    imageAlt: "שתי נשים יושבות עם לפטופים וכוסות קפה וצוחקות",
+    imageAlt: "שולחן עבודה עם מחשב, מחברת ופרחים ורודים, ללא אנשים",
     popupIntro: "רווקה עצמאית היא קהילה של בעלות עסקים מתוך אחותי כלה.",
     popupParagraphs: [
       "קהילה, סדנאות, הרצאות מקצועיות וועדות עבודה — מקום לחשוב בו בקול, להתייעץ ולקדם.",
@@ -227,8 +227,8 @@ export const homeNeeds: HomeNeed[] = [
     cta: "הצטרפי לבאות שבת",
     href: BAOT_SHABAT_FORM,
     icon: Flame,
-    image: openBook,
-    imageAlt: "ספר פתוח עם זר פרחים וכוס תה",
+    image: shabbatPhoto,
+    imageAlt: "שולחן שבת עם חלות, נרות, גביע ופרחים",
     popupIntro: "באות שבת היא קבוצת חיבור לעצמינו ולשבת, דרך פרשת השבוע.",
     popupParagraphs: [
       "מייל עדכון שבועי, קבוצת שיתופים וקליגרפיה יצירתית — רגע של עומק שנכנס לתוך השבוע.",

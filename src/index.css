@@ -4,6 +4,19 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .need-tint-pink { --need-tint: var(--need-pink); --need-ink: var(--need-pink-ink); }
+  .need-tint-rose { --need-tint: var(--need-rose); --need-ink: var(--need-rose-ink); }
+  .need-tint-peach { --need-tint: var(--need-peach); --need-ink: var(--need-peach-ink); }
+  .need-tint-lilac { --need-tint: var(--need-lilac); --need-ink: var(--need-lilac-ink); }
+  .need-card, .need-card:hover {
+    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--need-tint) / 0.55));
+  }
+  .need-card-icon { background: hsl(var(--need-tint)); color: hsl(var(--need-ink)); }
+  .need-card-accent { background: hsl(var(--need-ink) / 0.65); }
+  .need-card-action { color: hsl(var(--need-ink)); }
+}
+
 
 @layer base {
   :root {
@@ -31,6 +44,16 @@
 
     --accent: 340 50% 95%;
     --accent-foreground: 340 50% 35%;
+
+    /* Homepage initiative tints echo the leading-project palette. */
+    --need-pink: 343 70% 88%;
+    --need-pink-ink: 343 55% 42%;
+    --need-rose: 343 75% 92%;
+    --need-rose-ink: 343 55% 45%;
+    --need-peach: 20 70% 90%;
+    --need-peach-ink: 15 55% 45%;
+    --need-lilac: 280 50% 92%;
+    --need-lilac-ink: 280 45% 45%;
 
     --shadow-soft: 0 10px 40px -10px hsl(0 0% 0% / 0.08);
     --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.12);

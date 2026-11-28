@@ -10,51 +10,53 @@ import {
   type HomeNeed,
 } from "@/data/homeNeeds";
 
-function NeedCard({ need, onOpen }: { need: HomeNeed; onOpen: (need: HomeNeed) => void }) {
+const needTints = ["need-tint-pink", "need-tint-peach", "need-tint-rose", "need-tint-lilac"];
+
+function NeedCard({ need, index, onOpen }: { need: HomeNeed; index: number; onOpen: (need: HomeNeed) => void }) {
   const Icon = need.icon;
   return (
-    <button
+    <Button
+      variant="ghost"
       type="button"
       onClick={() => onOpen(need)}
       className={cn(
-        "group relative flex h-full flex-col items-stretch text-right overflow-hidden",
-        "rounded-2xl md:rounded-3xl border border-primary/5 bg-gradient-to-b from-card to-[hsl(var(--accent)/0.35)]",
+        "need-card group relative flex h-full flex-col items-stretch text-right whitespace-normal overflow-hidden",
+        needTints[index % needTints.length],
+        "rounded-2xl md:rounded-3xl border border-primary/5",
         "px-6 md:px-7 pt-8 md:pt-9 pb-6 md:pb-7",
-        "shadow-[0_15px_45px_-15px_hsl(0_0%_0%_/_0.12)]",
+        "shadow-[var(--shadow-soft)]",
         "transition-all duration-500 ease-out",
-        "hover:-translate-y-1.5 hover:shadow-[0_25px_60px_-15px_hsl(var(--primary)/0.28)]",
+        "hover:-translate-y-1.5 hover:shadow-[var(--shadow-card)]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "animate-in fade-in-0 slide-in-from-bottom-4 duration-500 motion-reduce:animate-none",
       )}
     >
       <span
         aria-hidden="true"
-        className="absolute top-0 right-8 h-1 w-12 bg-gradient-to-l from-primary to-[hsl(var(--primary-glow))] rounded-b-full"
+        className="need-card-accent absolute top-0 right-8 h-1 w-12 rounded-b-full"
       />
       <span
         aria-hidden="true"
-        className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-accent text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
+        className="need-card-icon mb-4 grid h-11 w-11 place-items-center rounded-full transition-colors duration-300"
       >
         <Icon className="h-5 w-5" />
       </span>
       <h3 className="text-foreground text-lg md:text-xl font-bold leading-snug mb-2">
         {need.needTitle}
       </h3>
-      <p className="text-foreground/75 text-sm font-light leading-relaxed mb-5">
+      <p className="text-foreground/75 text-sm font-light leading-relaxed mb-2">
         {need.needDescription}
       </p>
-      <span className="mt-auto w-full border-t border-border/60 pt-3">
-        <span className="flex items-end justify-between gap-3">
-          <span className="text-xs md:text-sm font-medium text-primary/90 leading-snug">
+      <span className="text-xs md:text-sm font-medium text-foreground/70 leading-snug mb-5">
             {need.initiative}
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs md:text-sm font-medium text-primary transition-all duration-300 group-hover:gap-2">
+      </span>
+      <span className="mt-auto w-full border-t border-border/60 pt-3">
+          <span className="need-card-action inline-flex items-center gap-1 text-xs md:text-sm font-medium transition-all duration-300 group-hover:gap-2">
             {need.cta}
             <ArrowLeft className="h-4 w-4" />
           </span>
-        </span>
       </span>
-    </button>
+    </Button>
   );
 }
 
@@ -90,8 +92,8 @@ export default function HomeNeedsStrip() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 items-stretch">
-          {visibleNeeds.map((need) => (
-            <NeedCard key={need.id} need={need} onOpen={openNeed} />
+          {visibleNeeds.map((need, index) => (
+            <NeedCard key={need.id} need={need} index={index} onOpen={openNeed} />
           ))}
         </div>
 

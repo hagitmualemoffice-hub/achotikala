@@ -16,6 +16,7 @@ import ExpandableText from "@/components/ExpandableText";
 import MagazinesStrip from "@/components/MagazinesStrip";
 import HomeUpcomingEvents from "@/components/HomeUpcomingEvents";
 import HomeNeedsStrip from "@/components/HomeNeedsStrip";
+import { homeBlogPosts } from "@/lib/homeBlogPosts";
 import heroBg from "@/assets/hero-sisters.webp";
 import { FileText, Mic, CalendarDays, ArrowLeft } from "lucide-react";
 import lectureBg from "@/assets/woman-beach.webp";
@@ -272,7 +273,7 @@ const HeroQuickLinksCard = ({
 
 const Index = () => {
   const { posts: currentPosts, loading: postsLoading } = useDbPostsState();
-  const blogPosts = currentPosts.slice(0, 3);
+  const blogPosts = homeBlogPosts(currentPosts);
   const [popupOpen, setPopupOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTab, setContactTab] = useState<ContactTab>("general");
@@ -596,7 +597,7 @@ const Index = () => {
                     mobileLines={4}
                     className="text-foreground/75 text-xs md:text-sm font-light leading-relaxed mb-4 md:mb-6 flex-1"
                   >
-                    {post.subtitle}
+                    {post.subtitle.trim() || post.excerpt.trim() || (post.section === "shirim" ? "שירה מתוך קבוצת יוצאות לאור — מילים על מה שהלב מרגיש, על החיים ועל הדרך." : "")}
                   </ExpandableText>
                   <span className="text-primary text-xs md:text-sm font-medium group-hover:text-[hsl(var(--primary-glow))] transition-colors text-right">
                     להמשיך לקרוא ←

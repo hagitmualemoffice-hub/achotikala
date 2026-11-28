@@ -27,7 +27,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
 
   if (event.eventType === "course") {
     return <article id={`event-${event.id}`} onClick={(e) => openFromCard(e, () => onOpen(event))} className="group cursor-pointer rounded-lg overflow-hidden border border-border bg-card flex flex-col" dir="rtl">
-      {event.image && <img src={event.image} alt={event.title} className="w-full aspect-[4/3] object-cover" loading="lazy" />}
+      {event.image && <div className="relative h-44 md:h-48 shrink-0 overflow-hidden bg-accent"><img src={event.image} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" /></div>}
       <div className="p-5 flex flex-col flex-1 gap-3">
         {!homepage && <Badge variant="secondary" className="self-start">{event.tag || "סדרת מפגשים"}</Badge>}
         <h3 className="text-xl md:text-2xl font-semibold leading-snug text-foreground">{homepage ? event.title.split(/סדרות? חורף/)[0].trim() : event.title}</h3>

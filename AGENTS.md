@@ -20,3 +20,4 @@
 - Compose the enabled event brand logo above the cover in the preloaded WhatsApp file; both download and native share must use that same image without changing email or system-message output.
 - Derive homepage upcoming events from useEvents and eventSeries occurrences; share EventCard and EventDetailsDialog with the events page to keep presentation and registration consistent without duplicating records.
 - Add or change homepage initiative cards through the shared homeNeeds data structure; the strip and its popup render from it, so adding an initiative is a data edit rather than new UI code.
+- Select homepage blog cards from the newest-first published hook through homeBlogPosts; this preserves the personal-first rule without changing publication or loading behavior.
