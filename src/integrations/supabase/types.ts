@@ -2658,9 +2658,13 @@ export type Database = {
       event_communications: {
         Row: {
           audience: string
+          automation_error: string | null
+          automation_state: string
           body: string
           brand_logo_url: string
+          claimed_at: string | null
           communication_kind: string
+          completed_sends: number
           cover_image: string
           created_at: string
           event_id: string | null
@@ -2668,9 +2672,14 @@ export type Database = {
           google_label: string
           id: string
           message_kind: string
+          next_send_at: string | null
+          occurrence_at: string | null
+          occurrence_snapshot: Json | null
           planned_at: string | null
           published_at: string | null
           registration_url: string
+          schedule_config: Json | null
+          schedule_enabled: boolean
           show_brand_logo: boolean
           status: string
           subject: string
@@ -2680,9 +2689,13 @@ export type Database = {
         }
         Insert: {
           audience?: string
+          automation_error?: string | null
+          automation_state?: string
           body?: string
           brand_logo_url?: string
+          claimed_at?: string | null
           communication_kind?: string
+          completed_sends?: number
           cover_image?: string
           created_at?: string
           event_id?: string | null
@@ -2690,9 +2703,14 @@ export type Database = {
           google_label?: string
           id?: string
           message_kind?: string
+          next_send_at?: string | null
+          occurrence_at?: string | null
+          occurrence_snapshot?: Json | null
           planned_at?: string | null
           published_at?: string | null
           registration_url?: string
+          schedule_config?: Json | null
+          schedule_enabled?: boolean
           show_brand_logo?: boolean
           status?: string
           subject?: string
@@ -2702,9 +2720,13 @@ export type Database = {
         }
         Update: {
           audience?: string
+          automation_error?: string | null
+          automation_state?: string
           body?: string
           brand_logo_url?: string
+          claimed_at?: string | null
           communication_kind?: string
+          completed_sends?: number
           cover_image?: string
           created_at?: string
           event_id?: string | null
@@ -2712,9 +2734,14 @@ export type Database = {
           google_label?: string
           id?: string
           message_kind?: string
+          next_send_at?: string | null
+          occurrence_at?: string | null
+          occurrence_snapshot?: Json | null
           planned_at?: string | null
           published_at?: string | null
           registration_url?: string
+          schedule_config?: Json | null
+          schedule_enabled?: boolean
           show_brand_logo?: boolean
           status?: string
           subject?: string
@@ -3616,6 +3643,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      communication_claim_occurrence: { Args: { _id: string }; Returns: Json }
+      communication_unanswered_names: { Args: never; Returns: Json }
       community_accept_agreement: {
         Args: { _advertising: boolean; _community: boolean }
         Returns: undefined

@@ -1,5 +1,6 @@
 import { informationBlocks, isInboundWelcome } from '../../../supabase/functions/_shared/informationEmail';
 import { safeRegistrationHref, registrationLabel } from '../../../supabase/functions/_shared/registration';
+import type { CommunicationSchedule } from '../../../supabase/functions/_shared/communicationSchedule';
 export { registrationLabel };
 
 export type CommunicationDraft = {
@@ -20,6 +21,15 @@ export type CommunicationDraft = {
   google_label: string;
   message_kind: string;
   planned_at: string | null;
+  schedule_config?: CommunicationSchedule | null;
+  schedule_enabled?: boolean;
+  next_send_at?: string | null;
+  completed_sends?: number;
+  automation_state?: string;
+  automation_error?: string | null;
+  occurrence_at?: string | null;
+  occurrence_snapshot?: unknown;
+  claimed_at?: string | null;
 };
 
 /** A new campaign must never inherit the welcome-only delivery restriction. */

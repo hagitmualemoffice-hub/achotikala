@@ -26,3 +26,5 @@
 - Render information emails through the existing event email shell with escaped structured blocks; use one shared inbound-welcome predicate to block broadcast delivery and never wire this template to website signup. This prevents duplicate email systems and unintended recipients.
 - Apply the same explicit font stack to every information-email table, cell and text element; Gmail may reset fonts inside nested tables instead of inheriting the email shell.
 - Keep the welcome mailbox on its own connection and answer it through a claim-before-send log table, so event sends keep their own credentials and no incoming message is ever answered twice.
+- Keep recurring system emails on existing communication drafts and Gmail Bcc sender; claim and freeze each occurrence atomically, count full audience deliveries, and pause unknown outcomes to prevent duplicates.
+- Resolve recurring dates in Asia/Jerusalem and query unanswered inquiry names through an admin/service-only RPC; never inspect private messages or use fixed sample names in digests.

@@ -253,6 +253,20 @@
       "when": 1795902645756,
       "tag": "0035_inbound_welcome_reply",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1795910095465,
+      "tag": "0036_recurring_system_communications",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1795910244778,
+      "tag": "0037_validate_recurring_communication_kinds",
+      "breakpoints": true
     }
   ]
 }

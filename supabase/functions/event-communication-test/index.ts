@@ -5,6 +5,7 @@ import { testRecipient } from './recipient.ts';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3';
+import { inquiryNamesBody } from '../_shared/communicationSchedule.ts';
 
 const schema = z.object({ draft_id: z.string().uuid(), recipient: z.string().trim().email().max(254).optional() });
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -36,6 +37,11 @@ Deno.serve(async (req) => {
     if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
     const { data: draft, error } = await caller.from('event_communications').select('*').eq('id', parsed.data.draft_id).single();
     if (error || !draft) return json({ error: 'Draft not found' }, 404);
+    if (draft.message_kind === 'inquiry_digest') {
+      const names = await caller.rpc('communication_unanswered_names');
+      if (names.error) return json({ error:names.error.message },502);
+      draft.body = inquiryNamesBody(draft.body,z.array(z.string()).parse(names.data));
+    }
     const registrationHref = safeRegistrationHref(draft.registration_url);
     if (registrationHref === null) return json({ error: 'יש להזין קישור טיקצ׳אק או כתובת מייל תקינים להרשמה' }, 400);
     if (!draft.subject.trim() || !draft.title.trim()) return json({ error: 'חסרה כותרת' }, 400);

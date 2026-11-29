@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add two recurring system-email drafts (Ruhama Thursday 20:00 Israel time and live unanswered inquiry names Saturday 21:00 confirmed by Hagit), 26KB clean WebP artwork, configurable frequency/count/end/pause, hourly authenticated callback and existing Gmail Bcc waves. Verified authenticated real draft save/reload, future test schedule activation/pause/reload, both rendered emails and all 26 live waiting names, invalid cron 401 and authenticated idle 200. Both real drafts remain disabled, no email sent; test draft removed. Existing admin-only offline CDN package-size blocker remains; no offline release attempted past that blocker.
+
 - [x] Fix system-message entry to open the latest broadcast-ready announcement or an empty new mailing instead of the personal welcome; add explicit new-mail and personal-welcome actions and label saved drafts by delivery type. Eighteen tests passed; authenticated real draft save/reload and confirmation for 313 of 626 recipients verified, then canceled; temporary draft deleted and zero page errors. Welcome-only restrictions and the disabled automatic reply unchanged; no email sent. Admin-only change; offline distribution remains blocked by the existing CDN limit below.
 
 - [x] Switch off the welcome automatic reply at Hagit's request: she now answers incoming mail herself with a Gmail template. The 30-minute scheduler job was unscheduled and verified absent; the reply function and its once-per-conversation log stay in place so it can be re-enabled on request. Never run both at once.

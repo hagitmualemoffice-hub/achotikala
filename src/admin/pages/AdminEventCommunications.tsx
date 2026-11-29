@@ -20,6 +20,8 @@ import InformationEmailPreview from "@/admin/components/InformationEmailPreview"
 import { welcomeInformationDraft } from "@/admin/lib/welcomeInformation";
 import { informationLink, isInboundWelcome } from "../../../supabase/functions/_shared/informationEmail";
 import brandLogo from "@/assets/logo-achoti-kala.png";
+import CommunicationScheduleControls from '@/admin/components/CommunicationScheduleControls';
+import { inquiryNamesBody } from '../../../supabase/functions/_shared/communicationSchedule';
 
 type SendStatus = { total: number; sent: number; remaining: number; next_wave: number; next_wave_size: number; waves: { wave: number; count: number; at: string }[]; older_version_sent: boolean };
 
@@ -54,6 +56,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
   const [buttonText, setButtonText] = useState("");
   const [buttonUrl, setButtonUrl] = useState("");
   const [dirty, setDirty] = useState(false);
+  const [inquiryNames, setInquiryNames] = useState<string[]>([]);
   const inboundWelcome = draft ? isInboundWelcome(draft) : false;
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   // Wraps the selected text in a mark: bold (**…**) or a larger line (## …).
@@ -113,7 +116,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
     if (!draft) return null;
     if (draft.registration_url.trim() && !registrationHref(draft.registration_url)) { toast.error("יש להזין קישור טיקצ׳אק או כתובת מייל תקינים להרשמה"); return null; }
     if (!draft.subject.trim() || !draft.title.trim()) { toast.error("יש להזין נושא וכותרת"); return null; }
-    const { id: draftId, system_post_id: _post, published_at: _published, ...fields } = draft;
+    const { id: draftId, system_post_id: _post, published_at: _published, schedule_enabled: _enabled, next_send_at: _next, completed_sends: _completed, automation_state: _state, automation_error: _error, occurrence_at: _occurrence, occurrence_snapshot: _snapshot, claimed_at: _claimed, ...fields } = draft;
     if (fields.show_brand_logo && !fields.brand_logo_url) {
       const response = await fetch(brandLogo);
       if (!response.ok) throw new Error("הלוגו לא נטען");
@@ -144,6 +147,26 @@ export default function AdminEventCommunications({ system = false }: { system?: 
     try { await action(); } catch (error) { toast.error(error instanceof Error ? error.message : "הפעולה נכשלה"); }
     finally { setBusy(false); }
   };
+  const scheduleAction = async (mode: 'schedule' | 'pause') => {
+    const draftId = mode === 'schedule' ? await save() : draft?.id;
+    if (!draftId) return;
+    await invokeSend({ draft_id:draftId,mode });
+    const result = await supabase.from('event_communications').select('*').eq('id',draftId).single();
+    if (result.error) throw new Error(result.error.message);
+    const updated = result.data as unknown as CommunicationDraft;
+    setDraft(updated); setHistory(items => items.map(item => item.id === draftId ? updated : item));
+    toast.success(mode === 'schedule' ? 'השליחה האוטומטית הופעלה' : 'השליחה האוטומטית הושהתה');
+  };
+  useEffect(() => {
+    if (draft?.message_kind !== 'inquiry_digest') { setInquiryNames([]); return; }
+    let cancelled = false;
+    void supabase.rpc('communication_unanswered_names').then(({data,error}) => {
+      if (cancelled) return;
+      if (error) { toast.error(error.message); return; }
+      setInquiryNames(Array.isArray(data) ? data.filter((value): value is string => typeof value === 'string') : []);
+    });
+    return () => { cancelled = true; };
+  },[draft?.message_kind]);
   const sendTest = async () => {
     const recipient = z.string().trim().email().max(254).safeParse(testEmail);
     if (!recipient.success) { toast.error("יש להזין כתובת מייל תקינה לבדיקה"); return; }
@@ -238,7 +261,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
         <div className="space-y-3"><div className="flex items-center justify-between"><Label>לוגואים נוספים</Label><Button asChild variant="outline" size="sm" disabled={busy || draft.extra_logos.length >= 8}><label className="cursor-pointer"><Upload className="h-4 w-4 me-2" />העלאת לוגו<input type="file" accept="image/*" className="sr-only" disabled={busy} onChange={e => { const file = e.target.files?.[0]; void run(() => uploadLogo(file)); e.target.value = ""; }} /></label></Button></div>{draft.extra_logos.map((logo, index) => <div key={index} className="flex items-center gap-2"><img src={logo.url} alt={logo.alt} className="h-12 w-16 object-contain" /><Input aria-label={`תיאור לוגו ${index + 1}`} value={logo.alt} onChange={e => change({ extra_logos: draft.extra_logos.map((item, i) => i === index ? { ...item, alt: e.target.value } : item) })} /><Button variant="ghost" size="icon" aria-label={`הסרת לוגו ${index + 1}`} onClick={() => change({ extra_logos: draft.extra_logos.filter((_, i) => i !== index) })}><Trash2 className="h-4 w-4" /></Button></div>)}</div>
         {!inboundWelcome && <><div className="space-y-2"><Label htmlFor="audience">נמענות</Label><Select value={draft.audience} onValueChange={audience => change({ audience })}><SelectTrigger id="audience"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="website">רשימת התפוצה באתר</SelectItem><SelectItem value="google">אנשי קשר בגוגל</SelectItem><SelectItem value="both">שתי הרשימות</SelectItem></SelectContent></Select></div>
         {draft.audience !== "website" && <div className="space-y-2"><Label htmlFor="google-label">תווית אנשי הקשר בגוגל</Label><Input id="google-label" value={draft.google_label} onChange={e => change({ google_label: e.target.value })} /><p className="text-xs text-muted-foreground">קריאת אנשי הקשר בגוגל עדיין אינה מחוברת.</p></div>}
-        <div className="space-y-2"><Label htmlFor="planned-send">מועד שליחה מבוקש — טיוטה בלבד</Label><Input id="planned-send" type="datetime-local" value={localTime(draft.planned_at)} onChange={e => change({ planned_at: plannedInstant(e.target.value) })} /><p className="text-sm text-muted-foreground">המועד נשמר בטיוטה ולא מפעיל שליחה אוטומטית. השליחה עצמה נעשית בלחיצה על "שליחה לתפוצה".</p></div>
+        {system ? <CommunicationScheduleControls draft={draft} change={change} busy={busy} activate={() => void run(() => scheduleAction('schedule'))} pause={() => void run(() => scheduleAction('pause'))} /> : <div className="space-y-2"><Label htmlFor="planned-send">מועד שליחה מבוקש — טיוטה בלבד</Label><Input id="planned-send" type="datetime-local" value={localTime(draft.planned_at)} onChange={e => change({ planned_at: plannedInstant(e.target.value) })} /><p className="text-sm text-muted-foreground">המועד נשמר בטיוטה ולא מפעיל שליחה אוטומטית. השליחה עצמה נעשית בלחיצה על "שליחה לתפוצה".</p></div>}
         </>}
         <div className="space-y-2"><Label htmlFor="test-email">כתובת מייל לבדיקה</Label><div className="flex flex-wrap gap-2"><Input id="test-email" type="email" dir="ltr" maxLength={254} placeholder="name@example.com" className="min-w-0 flex-1 basis-56" value={testEmail} disabled={busy} onChange={e => setTestEmail(e.target.value)} /><Button variant="outline" disabled={busy || !z.string().trim().email().max(254).safeParse(testEmail).success} onClick={() => void run(sendTest)}><Send className="h-4 w-4 me-2" />שליחת מייל בדיקה</Button></div></div>
         <div className="flex flex-wrap gap-2"><Button disabled={busy} onClick={() => void run(save)}><Save className="h-4 w-4 me-2" />שמירת טיוטה</Button><WhatsappShare text={whatsappMessage(draft, system ? undefined : event ?? undefined)} image={coverImage ?? undefined} logo={!system && draft.show_brand_logo ? draft.brand_logo_url || brandLogo : undefined} />{system && !inboundWelcome && <Button variant="outline" disabled={busy || draft.title.trim().length < 4 || !draft.body.trim()} onClick={() => setLibaConfirm(true)}>פרסום בליבה</Button>}{!inboundWelcome && <Button variant="secondary" disabled={busy} onClick={() => void run(prepareSend)}><Users className="h-4 w-4 me-2" />שליחה לתפוצה</Button>}</div>
@@ -269,7 +292,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
           </AlertDialogContent>
         </AlertDialog>
       </section>
-      <section className="min-w-0"><h2 className="mb-3 text-sm font-medium text-muted-foreground">תצוגה מקדימה</h2>{system ? <InformationEmailPreview draft={draft} /> : <article className="overflow-hidden rounded-lg border bg-background">
+      <section className="min-w-0"><h2 className="mb-3 text-sm font-medium text-muted-foreground">תצוגה מקדימה</h2>{system ? <InformationEmailPreview draft={draft.message_kind === 'inquiry_digest' ? { ...draft,body:inquiryNamesBody(draft.body,inquiryNames) } : draft} /> : <article className="overflow-hidden rounded-lg border bg-background">
         <div className="flex flex-wrap items-center justify-center gap-4 p-5">{draft.show_brand_logo && <img src={draft.brand_logo_url || brandLogo} alt="אחותי כלה" className="h-16 w-28 object-contain" />}{draft.extra_logos.map((logo, i) => <img key={i} src={logo.url} alt={logo.alt} className="h-16 w-24 object-contain" />)}</div>
         {coverImage && <img src={coverImage} alt={draft.title} className="w-full object-cover" />}
         <div className="space-y-5 p-6"><h2 className="whitespace-pre-line break-words text-2xl font-semibold">{draft.title}</h2>{event && <p className="text-sm text-muted-foreground">{new Date(event.event_date).toLocaleDateString("he-IL")} · {event.event_time}<br />{event.location} {event.city}</p>}<p className="break-words text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: bodyToHtml(draft.body) }} /><div className="flex flex-wrap gap-4">{event?.early_price != null && <p className="text-primary">רישום מוקדם: ₪{event?.early_price}{event?.early_price_deadline ? ` · עד ${new Date(event?.early_price_deadline).toLocaleDateString("he-IL")}` : ""}</p>}{event?.regular_price != null && <p>רישום רגיל: ₪{event?.regular_price}</p>}</div>{registrationHref(draft.registration_url) && <Button asChild className="h-auto min-h-10 w-full whitespace-normal break-all"><a href={registrationHref(draft.registration_url)} target="_blank" rel="noopener noreferrer">{registrationLabel(draft.registration_url)}</a></Button>}</div>
