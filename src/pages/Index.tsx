@@ -721,7 +721,7 @@ const Index = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6">
               {[
                 { num: "1023+", label: "משתתפות בפרויקט" },
-                { num: "1,458+", label: "משתתפות באירועים בשנה" },
+                { num: "2,458+", label: "משתתפות באירועים בשנה" },
                 { num: "100+", label: "אירועים בשנה" },
                 { num: "5+", label: "שנות פעילות" },
               ].map((item) => (
