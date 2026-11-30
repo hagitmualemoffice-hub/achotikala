@@ -407,7 +407,7 @@ const Index = () => {
             <span className="text-primary font-semibold">אחותי</span> כלה
           </h1>
           <p className="text-white/90 text-base lg:text-lg font-light">
-            מקום ייחודי לרווקות חרדיות
+            מקום לרווקות חרדיות
           </p>
           <p className="text-white text-2xl lg:text-3xl font-light leading-snug mt-3">
             מקום להיות בו כמו שאת,
