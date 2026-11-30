@@ -362,7 +362,7 @@ const Index = () => {
             <span className="text-primary font-semibold">אחותי</span> כלה
           </h1>
           <p className="text-white/90 text-[0.85rem] font-light leading-snug mt-3">
-            מקום יחודי לרווקות חרדיות
+            מקום לרווקות חרדיות
           </p>
           <p className="text-white text-[1.05rem] font-light leading-snug mt-2">
             מקום להיות בו כמו שאת,
