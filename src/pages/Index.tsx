@@ -722,7 +722,7 @@ const Index = () => {
               {[
                 { num: "1023+", label: "משתתפות בפרויקט" },
                 { num: "1,458+", label: "משתתפות באירועים בשנה" },
-                { num: "76+", label: "אירועים בשנה" },
+                { num: "100+", label: "אירועים בשנה" },
                 { num: "4+", label: "שנות פעילות" },
               ].map((item) => (
                 <div key={item.label} className="text-center text-white">
