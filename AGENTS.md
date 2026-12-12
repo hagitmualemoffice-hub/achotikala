@@ -32,3 +32,5 @@
 - Resolve engagement WhatsApp images from the announcement linked to the communication draft, using its portrait image while retaining the desktop email cover; this keeps downloads and native sharing consistent without a second draft or image store.
 - Store physical venue accessibility on events_db and render the shared EventVenueAccessibility mark only for explicit true values; unconfirmed and older offline records must never claim accessibility.
 - Store optional public bride contact on engagement_announcements; share validation and contact wording through engagement helpers, preserving edited mailing bodies when updating the contact and keeping artwork unchanged.
+
+- Keep the magazine PDFs in CDN assets and link with the canonical absolute site origin; this removes large binaries from the legacy update repository while keeping links usable from file-based installs.

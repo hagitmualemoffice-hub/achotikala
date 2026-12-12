@@ -1,5 +1,7 @@
 import pesachCover from "@/assets/magazine-pesach.jpg";
 import shavuotCover from "@/assets/magazine-shavuot.jpg";
+import shavuotPdf from "@/assets/magazine-shavuot.pdf.asset.json";
+import pesachPdf from "@/assets/magazine-pesach.pdf.asset.json";
 
 type Magazine = {
   title: string;
@@ -13,13 +15,13 @@ const magazines: Magazine[] = [
     title: "מגזין שבועות",
     description: "תוכן שיחבר אותך לעצמך ולחג השבועות",
     cover: shavuotCover,
-    pdf: "./magazines/shavuot.pdf",
+    pdf: `https://achotikala.com${shavuotPdf.url}`,
   },
   {
     title: "מגזין פסח",
     description: "תוכן שיחבר אותך לעצמך ולחג הפסח",
     cover: pesachCover,
-    pdf: "./magazines/pesach.pdf",
+    pdf: `https://achotikala.com${pesachPdf.url}`,
   },
 ];
 

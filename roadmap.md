@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Requested offline refresh (Dec 12): preflight confirmed legacy GitHub current tree 62,134,478 bytes, repository size 58,333KB; primary channel available and legacy still serves cached v23. Await Hagit’s approval to move only the two existing public magazine PDFs (12,454,439 bytes) to CDN assets and update their two viewing links before build/pack/runtime/CDN/Drive/upgrade verification. No offline publication or Drive replacement done.
+- [ ] Offline v24 refresh: Hagit approved two magazine PDFs moving to CDN assets (12,454,439 bytes removed; both clicked/downloaded byte-identical). Updated snapshot 46 events/35 posts/43 images. Built/packed v24 with previous v23 parts retained; 518 unique parts passed local validation, file:// network-off fresh install/reload passed with boot verified. Await primary/legacy GitHub hashes, both CDN manifests/all parts, installer rebuild, all four Drive uploads/public downloads, and rev13/rev14 upgrades. No distribution success claimed yet.
 
 - [x] Limit “אולי את מכירה?” to open, unanswered inquiries submitted within the preceding 14 days through the existing shared RPC (automatic/manual/test/preview). Migration includes passing regression checks that execute its actual selection against in-memory fixtures: recent/exact boundary, old/future exclusion, active answer/closed exclusion, inactive offer, trimming and deduplication. No private messages inspected or emails sent.
 
