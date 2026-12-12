@@ -1,0 +1,3 @@
+ALTER TABLE public.engagement_announcements ADD COLUMN bride_email text;
+ALTER TABLE public.engagement_announcements ADD CONSTRAINT engagement_bride_email_valid CHECK (bride_email IS NULL OR (length(bride_email) <= 254 AND bride_email ~ '^[^[:space:]@,;<>]+@[^[:space:]@,;<>]+\.[^[:space:]@,;<>]+$'));
+COMMENT ON COLUMN public.engagement_announcements.bride_email IS 'Optional public congratulations contact, provided by an administrator with bride consent.';

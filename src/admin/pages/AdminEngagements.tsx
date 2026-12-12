@@ -12,7 +12,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { uploadToMedia } from "@/admin/lib/media";
 import WhatsappShare from "@/admin/components/WhatsappShare";
 import { drawEngagement, engagementImage, type EngagementVariant } from "@/admin/lib/engagementImage";
-import { brideName, engagementAlt, engagementEmailText, engagementVisibleUntil, groomName, isEngagementVisible, type EngagementAnnouncement, type EngagementNames } from "@/lib/engagement";
+import { brideEmailSchema, engagementContactText, withEngagementContact, brideName, engagementAlt, engagementEmailText, engagementVisibleUntil, groomName, isEngagementVisible, type EngagementAnnouncement, type EngagementNames } from "@/lib/engagement";
 
 const name = (max: number, required: boolean) => {
   const base = z.string().trim().max(max, "השם ארוך מדי");
@@ -23,8 +23,9 @@ const NamesSchema = z.object({
   bride_last_name: name(40, false),
   groom_first_name: name(30, true),
   groom_last_name: name(40, false),
+  bride_email: brideEmailSchema,
 });
-const EMPTY: EngagementNames = { bride_first_name: "", bride_last_name: "", groom_first_name: "", groom_last_name: "" };
+const EMPTY: EngagementNames = { bride_first_name: "", bride_last_name: "", groom_first_name: "", groom_last_name: "", bride_email: "" };
 const SAMPLE: EngagementNames = { bride_first_name: "שם הכלה", bride_last_name: "משפחה", groom_first_name: "שם החתן", groom_last_name: "משפחה" };
 const LIST_KEY = ["engagement-announcements", "admin"];
 
@@ -80,7 +81,9 @@ export default function AdminEngagements() {
       if (linked.error) throw new Error(linked.error.message);
       await refresh();
     }
-    const updated = await supabase.from("event_communications").update({ subject: engagementEmailText(item).subject }).eq("id", draftId).eq("status", "draft");
+    const current = await supabase.from("event_communications").select("body,status").eq("id", draftId).single();
+    if (current.error) throw new Error(current.error.message);
+    const updated = await supabase.from("event_communications").update({ subject: engagementEmailText(item).subject, body: withEngagementContact(current.data.body ?? "", item.bride_email) }).eq("id", draftId).eq("status", "draft");
     if (updated.error) throw new Error(updated.error.message);
     navigate(`/admin/system-messages?draft=${draftId}`);
   };
@@ -97,7 +100,7 @@ export default function AdminEngagements() {
         uploadToMedia(desktop, "engagement-desktop.webp", alt),
       ]);
       const { data, error } = await supabase.from("engagement_announcements")
-        .insert({ ...clean, mobile_image_url: mobileUpload.url, desktop_image_url: desktopUpload.url })
+        .insert({ ...clean, bride_email: clean.bride_email || null, mobile_image_url: mobileUpload.url, desktop_image_url: desktopUpload.url })
         .select("*").single();
       if (error || !data) throw new Error(error?.message ?? "הפרסום נכשל");
       await refresh();
@@ -111,6 +114,16 @@ export default function AdminEngagements() {
     mutationFn: openMailing,
     onError: error => toast.error(error instanceof Error ? error.message : "הכנת המייל נכשלה"),
   });
+  const saveEmail = useMutation({
+    mutationFn: async ({ id, email }: { id: string; email: string }) => {
+      const parsed = brideEmailSchema.parse(email.trim());
+      const { error } = await supabase.from("engagement_announcements").update({ bride_email: parsed || null }).eq("id", id);
+      if (error) throw new Error(error.message);
+      await refresh();
+    },
+    onSuccess: () => toast.success("מייל הכלה נשמר"),
+    onError: () => toast.error("לא ניתן לשמור. יש לבדוק שכתובת המייל תקינה"),
+  });
   const remove = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("engagement_announcements").delete().eq("id", id);
@@ -121,7 +134,7 @@ export default function AdminEngagements() {
     onError: error => toast.error(error instanceof Error ? error.message : "ההסרה נכשלה"),
   });
 
-  const busy = publish.isPending || mailing.isPending || remove.isPending;
+  const busy = publish.isPending || mailing.isPending || remove.isPending || saveEmail.isPending;
   const ready = NamesSchema.safeParse(names).success;
   const shown: EngagementNames = {
     bride_first_name: names.bride_first_name.trim() || SAMPLE.bride_first_name,
@@ -131,7 +144,7 @@ export default function AdminEngagements() {
   };
   const field = (key: keyof EngagementNames, label: string, max: number) => <div className="space-y-2">
     <Label htmlFor={key}>{label}</Label>
-    <Input id={key} maxLength={max} value={names[key]} disabled={busy} onChange={e => setNames(current => ({ ...current, [key]: e.target.value }))} />
+    <Input id={key} maxLength={max} value={names[key] ?? ""} disabled={busy} onChange={e => setNames(current => ({ ...current, [key]: e.target.value }))} />
   </div>;
 
   return <div dir="rtl" className="space-y-8">
@@ -143,6 +156,12 @@ export default function AdminEngagements() {
           {field("bride_last_name", "שם משפחת הכלה", 40)}
           {field("groom_first_name", "שם החתן", 30)}
           {field("groom_last_name", "שם משפחת החתן", 40)}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="bride-email">מייל הכלה לתגובות מזל טוב (לא חובה)</Label>
+          <Input id="bride-email" type="email" dir="ltr" maxLength={254} value={names.bride_email ?? ""} disabled={busy} onChange={e => setNames(current => ({ ...current, bride_email: e.target.value }))} />
+          {!!names.bride_email && !brideEmailSchema.safeParse(names.bride_email).success && <p role="alert" className="text-xs text-destructive">יש להזין כתובת מייל תקינה</p>}
+          <p className="text-xs text-muted-foreground">הכתובת תוצג באתר ובמייל לתפוצה. יש להזין אותה רק בהסכמת הכלה.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button disabled={busy || !ready} onClick={() => publish.mutate(true)}>{publish.isPending ? <Loader2 className="h-4 w-4 me-2 animate-spin" /> : <Mail className="h-4 w-4 me-2" />}פרסום באתר והכנת מייל לתפוצה</Button>
@@ -168,11 +187,15 @@ export default function AdminEngagements() {
             <div className="min-w-40 flex-1">
               <p className="font-medium">{brideName(item)} ו{groomName(item)}</p>
               <p className="text-sm text-muted-foreground">{live ? `מוצגת באתר עד ${engagementVisibleUntil(item.published_at).toLocaleDateString("he-IL")}` : `ירדה מהאתר ב־${engagementVisibleUntil(item.published_at).toLocaleDateString("he-IL")}`}</p>
+              <form className="mt-2 flex flex-wrap gap-2" onSubmit={e => { e.preventDefault(); const email = String(new FormData(e.currentTarget).get("email") ?? ""); saveEmail.mutate({ id: item.id, email }); }}>
+                <Input key={item.bride_email ?? ""} name="email" type="email" dir="ltr" maxLength={254} defaultValue={item.bride_email ?? ""} aria-label={`מייל הכלה ${brideName(item)}`} className="w-60 max-w-full" disabled={busy} />
+                <Button type="submit" variant="outline" size="sm" disabled={busy}>שמירת מייל הכלה</Button>
+              </form>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm"><a href={item.mobile_image_url} target="_blank" rel="noopener noreferrer">תמונת נייד</a></Button>
               <Button asChild variant="outline" size="sm"><a href={item.desktop_image_url} target="_blank" rel="noopener noreferrer">תמונת מחשב</a></Button>
-              <WhatsappShare text={engagementAlt(item)} image={item.mobile_image_url} />
+              <WhatsappShare text={[engagementAlt(item), engagementContactText(item.bride_email)].filter(Boolean).join("\n\n")} image={item.mobile_image_url} />
               <Button variant="secondary" size="sm" disabled={busy} onClick={() => mailing.mutate(item)}><Mail className="h-4 w-4 me-2" />{item.communication_id ? "פתיחת המייל לתפוצה" : "הכנת מייל לתפוצה"}</Button>
               <Button variant="ghost" size="icon" aria-label={`הסרת המודעה של ${brideName(item)}`} disabled={busy} onClick={() => setRemoving(item)}><Trash2 className="h-4 w-4" /></Button>
             </div>

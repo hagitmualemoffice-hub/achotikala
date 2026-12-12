@@ -2649,6 +2649,7 @@ export type Database = {
       }
       engagement_announcements: {
         Row: {
+          bride_email: string | null
           bride_first_name: string
           bride_last_name: string
           communication_id: string | null
@@ -2663,6 +2664,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bride_email?: string | null
           bride_first_name: string
           bride_last_name?: string
           communication_id?: string | null
@@ -2676,6 +2678,7 @@ export type Database = {
           published_at?: string
         }
         Update: {
+          bride_email?: string | null
           bride_first_name?: string
           bride_last_name?: string
           communication_id?: string | null

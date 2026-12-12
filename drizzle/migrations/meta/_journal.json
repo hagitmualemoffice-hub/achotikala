@@ -281,6 +281,13 @@
       "when": 1797112025884,
       "tag": "0039_event_venue_accessibility",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797112921640,
+      "tag": "0040_engagement_bride_email",
+      "breakpoints": true
     }
   ]
 }

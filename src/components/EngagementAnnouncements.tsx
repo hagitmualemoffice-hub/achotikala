@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { engagementAlt, isEngagementVisible, type EngagementAnnouncement } from "@/lib/engagement";
+import { brideEmail, congratulationsLabel, engagementContactHref, engagementAlt, isEngagementVisible, type EngagementAnnouncement } from "@/lib/engagement";
 
 /** Engagement announcements from the last month; the area disappears when there are none. */
 export default function EngagementAnnouncements() {
@@ -13,7 +13,7 @@ export default function EngagementAnnouncements() {
       since.setMonth(since.getMonth() - 1);
       const { data, error } = await supabase
         .from("engagement_announcements")
-        .select("id,bride_first_name,bride_last_name,groom_first_name,groom_last_name,mobile_image_url,desktop_image_url,published_at")
+        .select("id,bride_first_name,bride_last_name,groom_first_name,groom_last_name,bride_email,mobile_image_url,desktop_image_url,published_at")
         .gt("published_at", since.toISOString())
         .order("published_at", { ascending: false })
         .limit(12);
@@ -34,6 +34,10 @@ export default function EngagementAnnouncements() {
                 <source media="(min-width: 768px)" srcSet={item.desktop_image_url} />
                 <img src={item.mobile_image_url} alt={engagementAlt(item)} loading="lazy" className="block w-full h-auto aspect-[942/1920] md:aspect-[1883/1920]" />
               </picture>
+              {brideEmail(item.bride_email) && <div className="space-y-2 border border-t-0 border-border bg-card p-4 text-sm">
+                <p className="text-muted-foreground">{congratulationsLabel}</p>
+                <a href={engagementContactHref(item.bride_email)} dir="ltr" className="inline-block max-w-full break-all text-primary underline underline-offset-4">{brideEmail(item.bride_email)}</a>
+              </div>}
             </li>
           ))}
         </ul>
