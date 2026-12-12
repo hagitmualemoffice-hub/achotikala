@@ -7,6 +7,7 @@ import type { EventItem } from "@/data/events";
 import { cn } from "@/lib/utils";
 import RegistrationButton from "@/components/EventRegistrationButton";
 import { seriesSchedule } from "@/lib/eventSeries";
+import EventVenueAccessibility from "@/components/EventVenueAccessibility";
 
 const openFromCard = (e: React.MouseEvent, open: () => void) => {
   if ((e.target as HTMLElement).closest("a,button")) return;
@@ -35,6 +36,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
         <p className="font-medium text-primary text-sm">{seriesSchedule(event)}</p>
         <p className="text-sm text-muted-foreground">{format(d, "d.M.yy")}{event.endDate ? ` – ${format(parseISO(event.endDate), "d.M.yy")}` : ""}</p>
         <p className="text-sm">{event.location}{event.city ? ` · ${event.city}` : ""}</p>
+        <EventVenueAccessibility accessible={event.venueAccessible} />
         {event.description && <p className="text-sm text-muted-foreground line-clamp-2">{event.description}</p>}
         <Button variant="link" className="self-start p-0 h-auto" onClick={() => onOpen(event)}>כל מפגשי הסדרה <ArrowLeft className="h-3 w-3" /></Button>
         {homepage && (event.earlyPrice != null || event.regularPrice != null) && <div className="grid grid-cols-2 gap-2 mt-auto pt-3">
@@ -89,6 +91,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
         )}
 
         {/* Top ribbon: date */}
+        {event.venueAccessible === true && <div className="relative z-10 px-5 pt-4"><EventVenueAccessibility accessible={event.venueAccessible} /></div>}
         <div className="relative z-10 px-5 pt-5 pb-3 flex items-center justify-end">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-background/80 backdrop-blur text-xs md:text-sm font-medium text-foreground">
             <CalendarIcon className="h-4 w-4 text-primary" />
@@ -239,6 +242,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
               <span>{event.menu}</span>
             </div>
           )}
+          <EventVenueAccessibility accessible={event.venueAccessible} />
         </div>
 
         {isSaveTheDate ? (

@@ -26,6 +26,7 @@ const LEV_HAIR_LOGO_ALT = "מנהל קהילתי לב העיר";
 const empty = {
   title: "", description: "", event_date: "", end_date: "", event_time: "", end_time: "",
   hebrew_date: "", location: "", city: "", cover_image: null as string | null,
+  venue_accessible: false,
   capacity: "", early_price: "", regular_price: "", early_price_deadline: "",
   registration_type: "tickchak", registration_url: "", registration_email: "",
   registration_whatsapp: "", registration_label: "",
@@ -90,6 +91,7 @@ export default function AdminEventEditor() {
           event_time: data.event_time ?? "",
           end_time: data.end_time ?? "", hebrew_date: data.hebrew_date ?? "",
           location: data.location ?? "", city: data.city ?? "",
+          venue_accessible: data.venue_accessible === true,
           cover_image: data.cover_image, capacity: data.capacity?.toString() ?? "",
           early_price: data.early_price?.toString() ?? "",
           regular_price: data.regular_price?.toString() ?? "",
@@ -133,6 +135,7 @@ export default function AdminEventEditor() {
       end_time: ev.end_time || null,
       hebrew_date: ev.hebrew_date || null,
       location: ev.location || null,
+      venue_accessible: ev.venue_accessible === true,
       city: ev.city || null,
       cover_image: ev.cover_image,
       capacity: ev.capacity ? parseInt(ev.capacity) : null,
@@ -290,6 +293,14 @@ export default function AdminEventEditor() {
           <Field label="כיבוד / מה להביא">
             <Input value={ev.menu} onChange={(e) => setEv({ ...ev, menu: e.target.value })} placeholder="קפה ונשנוש" />
           </Field>
+
+          <div className="flex items-center justify-between gap-4 rounded-lg border bg-background p-4">
+            <div>
+              <Label htmlFor="venue-accessible" className="text-sm font-medium">מקום האירוע נגיש</Label>
+              <p className="text-xs text-muted-foreground">סמני רק לאחר אישור נגישות פיזית של המקום. הסמל יופיע בכרטיס ובפרטי האירוע.</p>
+            </div>
+            <Switch id="venue-accessible" checked={ev.venue_accessible} onCheckedChange={(v) => setEv({ ...ev, venue_accessible: v })} />
+          </div>
 
 
           <div className="bg-background border rounded-lg p-4 space-y-3">

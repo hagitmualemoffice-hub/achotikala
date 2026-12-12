@@ -16,6 +16,7 @@ export type DbRow = {
   end_time: string | null;
   hebrew_date: string | null;
   location: string | null;
+  venue_accessible?: boolean | null;
   city: string | null;
   cover_image: string | null;
   capacity: number | null;
@@ -52,6 +53,7 @@ export const rowToEvent = (r: DbRow): EventItem => ({
   endTime: r.end_time ?? undefined,
   hebrewDate: r.hebrew_date ?? undefined,
   location: r.location ?? "",
+  venueAccessible: r.venue_accessible === true,
   city: r.city ?? undefined,
   image: offlineMedia(r.cover_image) ?? undefined,
   capacity: r.capacity ?? undefined,

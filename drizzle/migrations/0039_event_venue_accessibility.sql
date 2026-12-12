@@ -1,0 +1,2 @@
+ALTER TABLE public.events_db ADD COLUMN venue_accessible boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.events_db.venue_accessible IS 'Explicit administrator confirmation of physical venue accessibility; false means unconfirmed, not necessarily inaccessible.';

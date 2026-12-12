@@ -5,6 +5,7 @@ import ResponsiveDialog from "@/components/ResponsiveDialog";
 import RegistrationButton from "@/components/EventRegistrationButton";
 import type { EventItem } from "@/data/events";
 import { eventOccurrenceDates, seriesSchedule } from "@/lib/eventSeries";
+import EventVenueAccessibility from "@/components/EventVenueAccessibility";
 
 const dateLabel = (event: EventItem) => {
   const d = parseISO(event.date);
@@ -63,6 +64,7 @@ export default function EventDetailsDialog({
                   <span className="whitespace-pre-line">{event.menu}</span>
                 </div>
               )}
+              <EventVenueAccessibility accessible={event.venueAccessible} />
               {event.capacity != null && (
                 <div className="flex items-start gap-2">
                   <Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" />

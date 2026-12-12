@@ -2952,6 +2952,7 @@ export type Database = {
           template_id: string | null
           title: string
           updated_at: string
+          venue_accessible: boolean
         }
         ComputedFields: never
         Insert: {
@@ -2986,6 +2987,7 @@ export type Database = {
           template_id?: string | null
           title: string
           updated_at?: string
+          venue_accessible?: boolean
         }
         Update: {
           capacity?: number | null
@@ -3019,6 +3021,7 @@ export type Database = {
           template_id?: string | null
           title?: string
           updated_at?: string
+          venue_accessible?: boolean
         }
         Relationships: []
       }

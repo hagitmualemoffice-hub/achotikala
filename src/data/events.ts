@@ -27,6 +27,8 @@ export interface EventItem {
   /** Hebrew date string, e.g. "כ\"ט בתמוז" */
   hebrewDate?: string;
   location: string;
+  /** Physical venue accessibility, explicitly confirmed in administration. */
+  venueAccessible?: boolean;
   city?: string;
   image?: string;
   capacity?: number;
