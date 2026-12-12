@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,6 +47,16 @@ export default function AdminEventCommunications({ system = false }: { system?: 
   const requestedDraft = useSearchParams()[0].get("draft");
   const [event, setEvent] = useState<DbRow | null>(null);
   const [draft, setDraft] = useState<CommunicationDraft | null>(null);
+  const engagement = useQuery({
+    queryKey: ["engagement-announcement", "communication", draft?.id],
+    enabled: system && !!draft?.id,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("engagement_announcements")
+        .select("mobile_image_url").eq("communication_id", draft!.id).maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
   const [history, setHistory] = useState<CommunicationDraft[]>([]);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -265,7 +276,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
         {system ? <CommunicationScheduleControls draft={draft} change={change} busy={busy} activate={() => void run(() => scheduleAction('schedule'))} pause={() => void run(() => scheduleAction('pause'))} /> : <div className="space-y-2"><Label htmlFor="planned-send">מועד שליחה מבוקש — טיוטה בלבד</Label><Input id="planned-send" type="datetime-local" value={localTime(draft.planned_at)} onChange={e => change({ planned_at: plannedInstant(e.target.value) })} /><p className="text-sm text-muted-foreground">המועד נשמר בטיוטה ולא מפעיל שליחה אוטומטית. השליחה עצמה נעשית בלחיצה על "שליחה לתפוצה".</p></div>}
         </>}
         <div className="space-y-2"><Label htmlFor="test-email">כתובת מייל לבדיקה</Label><div className="flex flex-wrap gap-2"><Input id="test-email" type="email" dir="ltr" maxLength={254} placeholder="name@example.com" className="min-w-0 flex-1 basis-56" value={testEmail} disabled={busy} onChange={e => setTestEmail(e.target.value)} /><Button variant="outline" disabled={busy || !z.string().trim().email().max(254).safeParse(testEmail).success} onClick={() => void run(sendTest)}><Send className="h-4 w-4 me-2" />שליחת מייל בדיקה</Button></div></div>
-        <div className="flex flex-wrap gap-2"><Button disabled={busy} onClick={() => void run(save)}><Save className="h-4 w-4 me-2" />שמירת טיוטה</Button><WhatsappShare text={whatsappMessage(draft, system ? undefined : event ?? undefined)} image={coverImage ?? undefined} logo={!system && draft.show_brand_logo ? draft.brand_logo_url || brandLogo : undefined} />{system && !inboundWelcome && <Button variant="outline" disabled={busy || draft.title.trim().length < 4 || !draft.body.trim()} onClick={() => setLibaConfirm(true)}>פרסום בליבה</Button>}{!inboundWelcome && <Button variant="secondary" disabled={busy} onClick={() => void run(prepareSend)}><Users className="h-4 w-4 me-2" />שליחה לתפוצה</Button>}</div>
+        <div className="flex flex-wrap gap-2"><Button disabled={busy} onClick={() => void run(save)}><Save className="h-4 w-4 me-2" />שמירת טיוטה</Button><WhatsappShare text={whatsappMessage(draft, system ? undefined : event ?? undefined)} image={engagement.isFetching ? undefined : engagement.data?.mobile_image_url ?? coverImage ?? undefined} logo={!system && draft.show_brand_logo ? draft.brand_logo_url || brandLogo : undefined} />{system && !inboundWelcome && <Button variant="outline" disabled={busy || draft.title.trim().length < 4 || !draft.body.trim()} onClick={() => setLibaConfirm(true)}>פרסום בליבה</Button>}{!inboundWelcome && <Button variant="secondary" disabled={busy} onClick={() => void run(prepareSend)}><Users className="h-4 w-4 me-2" />שליחה לתפוצה</Button>}</div>
         {!inboundWelcome && <p className="text-xs text-muted-foreground">כל שליחה לתפוצה יוצאת תמיד בעותק מוסתר, אין אפשרות אחרת — אף נמענת לא רואה את הכתובות האחרות. כל מייל כולל קישור להסרה מרשימת התפוצה. הרשימה נשלחת בגלים: גל אחד היום, גל שני אחר כך, עד שהכול יצא.</p>}
         {status && <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm" aria-live="polite">
           <p className="font-medium">מצב השליחה לתפוצה{dirty ? " (לפני השמירה של השינויים)" : ""}</p>

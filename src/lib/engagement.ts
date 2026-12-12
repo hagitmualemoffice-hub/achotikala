@@ -33,7 +33,7 @@ export const engagementAlt = (names: EngagementNames) => `יש לנו כלה: ${
 /** Wording taken from the announcement artwork itself. */
 export function engagementEmailText(names: EngagementNames) {
   return {
-    subject: `יש לנו כלה!! מזל טוב ל${brideName(names)} ❤️`,
+    subject: "יש לנו כלה ❤️",
     title: `יש לנו כלה!! ${brideName(names)} ו${groomName(names)}`.slice(0, 80),
     body: "מתרגשות איתך אחות אהובה ❤️\n\n## מאחלות לך באהבה\n\nאת כל הטוב שבעולם. שתהיו שמחים זה בזו, שתהיה ביניכם אהבה, אחווה שלום ורעות. שהקדוש ברוך הוא יהיה ביניכם ואיתכם.",
   };

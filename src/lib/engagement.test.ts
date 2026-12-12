@@ -11,7 +11,7 @@ describe("engagement announcements", () => {
   });
   it("puts the bride and groom names in the mailing text", () => {
     const text = engagementEmailText({ bride_first_name: "רחלי", bride_last_name: "בלאנק", groom_first_name: "משה", groom_last_name: "אליעזר כץ" });
-    expect(text.subject).toContain("רחלי בלאנק");
+    expect(text.subject).toBe("יש לנו כלה ❤️");
     expect(text.title).toContain("משה אליעזר כץ");
   });
 });

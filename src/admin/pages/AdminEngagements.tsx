@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { uploadToMedia } from "@/admin/lib/media";
+import WhatsappShare from "@/admin/components/WhatsappShare";
 import { drawEngagement, engagementImage, type EngagementVariant } from "@/admin/lib/engagementImage";
 import { brideName, engagementAlt, engagementEmailText, engagementVisibleUntil, groomName, isEngagementVisible, type EngagementAnnouncement, type EngagementNames } from "@/lib/engagement";
 
@@ -79,6 +80,8 @@ export default function AdminEngagements() {
       if (linked.error) throw new Error(linked.error.message);
       await refresh();
     }
+    const updated = await supabase.from("event_communications").update({ subject: engagementEmailText(item).subject }).eq("id", draftId).eq("status", "draft");
+    if (updated.error) throw new Error(updated.error.message);
     navigate(`/admin/system-messages?draft=${draftId}`);
   };
 
@@ -148,7 +151,7 @@ export default function AdminEngagements() {
         <p className="text-xs text-muted-foreground">המייל לתפוצה נפתח במסך „מיילי מידע והודעות מערכת” עם המודעה בפנים. שם בודקים אותו ולוחצים „שליחה לתפוצה”; שום מייל לא יוצא לפני האישור שם.</p>
       </section>
       <section className="grid min-w-0 grid-cols-[1fr_2fr] items-start gap-4">
-        <Preview variant="mobile" names={shown} label="גרסת נייד" />
+        <Preview variant="mobile" names={shown} label="גרסת נייד ווואטסאפ" />
         <Preview variant="desktop" names={shown} label="גרסת מחשב" />
       </section>
     </div>
@@ -169,6 +172,7 @@ export default function AdminEngagements() {
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm"><a href={item.mobile_image_url} target="_blank" rel="noopener noreferrer">תמונת נייד</a></Button>
               <Button asChild variant="outline" size="sm"><a href={item.desktop_image_url} target="_blank" rel="noopener noreferrer">תמונת מחשב</a></Button>
+              <WhatsappShare text={engagementAlt(item)} image={item.mobile_image_url} />
               <Button variant="secondary" size="sm" disabled={busy} onClick={() => mailing.mutate(item)}><Mail className="h-4 w-4 me-2" />{item.communication_id ? "פתיחת המייל לתפוצה" : "הכנת מייל לתפוצה"}</Button>
               <Button variant="ghost" size="icon" aria-label={`הסרת המודעה של ${brideName(item)}`} disabled={busy} onClick={() => setRemoving(item)}><Trash2 className="h-4 w-4" /></Button>
             </div>
