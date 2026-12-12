@@ -15,6 +15,7 @@ import Events from "./pages/Events.tsx";
 import MedicineFridge from "./pages/MedicineFridge";
 import MedicineManage from "./pages/MedicineManage";
 import AdminMedicine from "./admin/pages/AdminMedicine";
+import AdminEngagements from "./admin/pages/AdminEngagements";
 import FertilityPreservation from "./pages/FertilityPreservation.tsx";
 import LifneyHashiava from "./pages/LifneyHashiava.tsx";
 import MidaaLehachlata from "./pages/MidaaLehachlata.tsx";
@@ -163,6 +164,7 @@ const App = () => (
               <Route path="leads" element={<AdminLeads />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="medicine-fridge" element={<AdminMedicine />} />
+              <Route path="engagements" element={<AdminEngagements />} />
               <Route path="pulse" element={<AdminPulse />} />
               <Route path="rotating-content" element={<AdminRotatingContent />} />
               <Route path="quiz" element={<AdminQuiz />} />

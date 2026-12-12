@@ -15,6 +15,7 @@ import {
   HandHeart,
   Sparkles,
   Megaphone,
+  Heart,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminAuth } from "@/admin/lib/useAdminAuth";
@@ -31,6 +32,7 @@ const navItems = [
   { to: "/admin/pulse", label: "בדיקת דופק", icon: Activity },
   { to: "/admin/rotating-content", label: "תוכן מתחלף בליבה", icon: Megaphone },
   { to: "/admin/system-messages", label: "מיילי מידע והודעות מערכת", icon: Mail },
+  { to: "/admin/engagements", label: "מודעות מאורסים", icon: Heart },
   { to: "/admin/quiz", label: "הגרלת מה חדש בליבה", icon: Sparkles },
   { to: "/admin/inquiries", label: "בירורים", icon: HandHeart },
   { to: "/admin/leads", label: "נרשמות לתפוצה", icon: Mail },

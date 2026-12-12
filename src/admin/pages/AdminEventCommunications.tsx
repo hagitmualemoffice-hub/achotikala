@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,7 @@ const localTime = (value: string | null) => {
 
 export default function AdminEventCommunications({ system = false }: { system?: boolean }) {
   const { id } = useParams();
+  const requestedDraft = useSearchParams()[0].get("draft");
   const [event, setEvent] = useState<DbRow | null>(null);
   const [draft, setDraft] = useState<CommunicationDraft | null>(null);
   const [history, setHistory] = useState<CommunicationDraft[]>([]);
@@ -93,7 +94,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
         if (result.error) { setFailed(true); toast.error(result.error.message); return; }
         const existing = (result.data ?? []) as unknown as CommunicationDraft[];
         setHistory(existing);
-        setDraft(initialSystemCommunication(existing));
+        setDraft(existing.find(item => item.id === requestedDraft) ?? initialSystemCommunication(existing));
       });
     } else if (id) {
       Promise.all([
@@ -110,7 +111,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
       });
     }
     return () => { cancelled = true; };
-  }, [id, system]);
+  }, [id, system, requestedDraft]);
 
   const save = async (): Promise<string | null> => {
     if (!draft) return null;

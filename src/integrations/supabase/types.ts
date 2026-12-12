@@ -2647,6 +2647,57 @@ export type Database = {
         }
         Relationships: []
       }
+      engagement_announcements: {
+        Row: {
+          bride_first_name: string
+          bride_last_name: string
+          communication_id: string | null
+          created_at: string
+          created_by: string | null
+          desktop_image_url: string
+          groom_first_name: string
+          groom_last_name: string
+          id: string
+          mobile_image_url: string
+          published_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bride_first_name: string
+          bride_last_name?: string
+          communication_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          desktop_image_url: string
+          groom_first_name: string
+          groom_last_name?: string
+          id?: string
+          mobile_image_url: string
+          published_at?: string
+        }
+        Update: {
+          bride_first_name?: string
+          bride_last_name?: string
+          communication_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          desktop_image_url?: string
+          groom_first_name?: string
+          groom_last_name?: string
+          id?: string
+          mobile_image_url?: string
+          published_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "engagement_announcements_communication_id_fkey"
+            columns: ["communication_id"]
+            isOneToOne: false
+            referencedRelation: "event_communications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_communication_recipients: {
         Row: {
           communication_id: string
