@@ -2,6 +2,7 @@
 // card with rounded corners, title, date/place rows with pink icons, price boxes, full-width button.
 import { registrationLabel } from './registration.ts';
 import { informationBodyHtml } from './informationEmail.ts';
+import { broadcastSignatureHtml } from './broadcastSignature.ts';
 const ICONS = 'https://achotikala.com/email-icons';
 
 const escape = (value: unknown) =>
@@ -60,7 +61,7 @@ export function eventEmailHtml({ title, body, registrationHref, logoHtml, coverU
     ? `<table role="presentation" width="100%" style="margin:24px 0 0"><tr><td align="center" style="background:${palette.primary};border-radius:10px"><a href="${escape(registrationHref)}" style="display:block;color:${palette.background};padding:14px 8px;overflow-wrap:anywhere;word-break:break-word;text-decoration:none;font-size:16px;font-weight:600;text-align:center">${escape(registrationLabel(registrationHref))}</a></td></tr></table>`
     : '';
   const footer = unsubscribeUrl
-    ? `<tr><td style="padding:18px;border-top:1px solid ${palette.border};font-size:12px;color:${palette.muted};text-align:center"><a href="${unsubscribeUrl}" style="color:${palette.muted}">להסרה מרשימת התפוצה</a></td></tr>` : '';
+    ? `<tr><td>${broadcastSignatureHtml(unsubscribeUrl)}</td></tr>` : '';
 
   const content = information ? informationBodyHtml(body, palette) : `<p style="margin:0;font-size:15px;font-weight:300;line-height:1.75;color:${palette.foreground}">${bodyHtml(body)}</p>`;
 

@@ -34,3 +34,4 @@
 - Store optional public bride contact on engagement_announcements; share validation and contact wording through engagement helpers, preserving edited mailing bodies when updating the contact and keeping artwork unchanged.
 
 - Keep the magazine PDFs in CDN assets and link with the canonical absolute site origin; this removes large binaries from the legacy update repository while keeping links usable from file-based installs.
+- Render broadcast signatures through the shared broadcastSignature helper in mailing/test senders and admin previews; keep personal welcome replies excluded and retain the confirmed unsubscribe flow.

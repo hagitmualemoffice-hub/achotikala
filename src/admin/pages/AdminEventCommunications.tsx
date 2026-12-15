@@ -23,6 +23,7 @@ import { informationLink, isInboundWelcome } from "../../../supabase/functions/_
 import brandLogo from "@/assets/logo-achoti-kala.png";
 import CommunicationScheduleControls from '@/admin/components/CommunicationScheduleControls';
 import { inquiryNamesBody } from '../../../supabase/functions/_shared/communicationSchedule';
+import { broadcastSignatureHtml } from '../../../supabase/functions/_shared/broadcastSignature';
 
 type SendStatus = { total: number; sent: number; remaining: number; next_wave: number; next_wave_size: number; waves: { wave: number; count: number; at: string }[]; older_version_sent: boolean };
 
@@ -308,6 +309,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
         <div className="flex flex-wrap items-center justify-center gap-4 p-5">{draft.show_brand_logo && <img src={draft.brand_logo_url || brandLogo} alt="אחותי כלה" className="h-16 w-28 object-contain" />}{draft.extra_logos.map((logo, i) => <img key={i} src={logo.url} alt={logo.alt} className="h-16 w-24 object-contain" />)}</div>
         {coverImage && <img src={coverImage} alt={draft.title} className="w-full object-cover" />}
         <div className="space-y-5 p-6"><h2 className="whitespace-pre-line break-words text-2xl font-semibold">{draft.title}</h2>{event && <p className="text-sm text-muted-foreground">{new Date(event.event_date).toLocaleDateString("he-IL")} · {event.event_time}<br />{event.location} {event.city}</p>}<p className="break-words text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: bodyToHtml(draft.body) }} /><div className="flex flex-wrap gap-4">{event?.early_price != null && <p className="text-primary">רישום מוקדם: ₪{event?.early_price}{event?.early_price_deadline ? ` · עד ${new Date(event?.early_price_deadline).toLocaleDateString("he-IL")}` : ""}</p>}{event?.regular_price != null && <p>רישום רגיל: ₪{event?.regular_price}</p>}</div>{registrationHref(draft.registration_url) && <Button asChild className="h-auto min-h-10 w-full whitespace-normal break-all"><a href={registrationHref(draft.registration_url)} target="_blank" rel="noopener noreferrer">{registrationLabel(draft.registration_url)}</a></Button>}</div>
+        <div dangerouslySetInnerHTML={{ __html: broadcastSignatureHtml() }} />
       </article>}</section>
     </div>
   </div>;
