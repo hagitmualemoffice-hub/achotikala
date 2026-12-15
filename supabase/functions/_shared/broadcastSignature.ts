@@ -4,7 +4,7 @@ export const broadcastSignatureLinks = {
   website: 'https://achotikala.com/',
   signup: 'https://docs.google.com/forms/d/e/1FAIpQLSdB-_Nr1a1yiVhCTmUPEdVD-jwg4n_S5Bcq01-0sq8XVH64Ng/viewform',
   yodaat: 'https://shimurporiut.com/',
-  offline: 'https://drive.google.com/file/d/1riaetc5xBWYscRL2XfR8nCEE2rHIw80G/view',
+  offline: 'https://docs.google.com/forms/d/e/1FAIpQLSdgGpuJ14_x10GyA2OCHYqekhgTwMjM911XhIi-UzTOB1kSsA/viewform?usp=header',
   yodaatOffline: 'https://drive.google.com/uc?export=download&id=1QdDmaDay6bDShry5wlpUcCYh0TCzqJRW',
 };
 
