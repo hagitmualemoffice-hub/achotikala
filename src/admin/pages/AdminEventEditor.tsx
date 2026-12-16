@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { syncOfflineContent } from "@/admin/lib/offlineSync";
-import { Loader2, Save, ArrowRight, LayoutTemplate, Upload, Eye } from "lucide-react";
+import { Loader2, Save, ArrowRight, LayoutTemplate, Upload, Eye, Bold, Heading2 } from "lucide-react";
 import CoverImagePicker from "@/admin/components/CoverImagePicker";
 import { uploadToMedia } from "@/admin/lib/media";
 import {
@@ -17,6 +17,8 @@ import {
 import { Slider } from "@/components/ui/slider";
 import type { EventType } from "@/data/events";
 import { weekdayNames } from "@/lib/eventSeries";
+import EventRichText from "@/components/EventRichText";
+import { eventImageStyle } from "@/lib/eventImage";
 
 const MECHOLELOT_LOGO_URL = "/__l5e/assets-v1/c55f08c4-64dd-4c6a-af41-247164517830/mecholelot-kehila.png";
 import levHairLogo from "@/assets/lev-hair-logo.png.asset.json";
@@ -27,6 +29,8 @@ const empty = {
   title: "", description: "", event_date: "", end_date: "", event_time: "", end_time: "",
   hebrew_date: "", location: "", city: "", cover_image: null as string | null,
   venue_accessible: false,
+  card_compact: false,
+  card_summary: "",
   capacity: "", early_price: "", regular_price: "", early_price_deadline: "",
   registration_type: "tickchak", registration_url: "", registration_email: "",
   registration_whatsapp: "", registration_label: "",
@@ -92,6 +96,8 @@ export default function AdminEventEditor() {
           end_time: data.end_time ?? "", hebrew_date: data.hebrew_date ?? "",
           location: data.location ?? "", city: data.city ?? "",
           venue_accessible: data.venue_accessible === true,
+          card_compact: data.card_compact === true,
+          card_summary: data.card_summary ?? "",
           cover_image: data.cover_image, capacity: data.capacity?.toString() ?? "",
           early_price: data.early_price?.toString() ?? "",
           regular_price: data.regular_price?.toString() ?? "",
@@ -123,6 +129,30 @@ export default function AdminEventEditor() {
     })();
   }, [id, isNew, templateId]);
 
+  const cropChanged = ev.poster_fit !== "cover" || ev.poster_pos_x !== 50 || ev.poster_pos_y !== 50 || ev.poster_scale !== 100;
+  const descriptionRef = useRef<HTMLTextAreaElement>(null);
+  /** Wraps the selected words in the bold mark, or turns the current line into a subheading. */
+  const markDescription = (kind: "bold" | "heading") => {
+    const el = descriptionRef.current;
+    const text = ev.description;
+    const start = el?.selectionStart ?? text.length;
+    const end = el?.selectionEnd ?? text.length;
+    let next: string;
+    let caret: number;
+    if (kind === "bold") {
+      const picked = text.slice(start, end) || "טקסט מודגש";
+      next = `${text.slice(0, start)}**${picked}**${text.slice(end)}`;
+      caret = start + picked.length + 4;
+    } else {
+      const lineStart = text.lastIndexOf("\n", start - 1) + 1;
+      const isHeading = text.startsWith("## ", lineStart);
+      next = isHeading ? text.slice(0, lineStart) + text.slice(lineStart + 3) : `${text.slice(0, lineStart)}## ${text.slice(lineStart)}`;
+      caret = end + (isHeading ? -3 : 3);
+    }
+    setEv({ ...ev, description: next });
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(caret, caret); });
+  };
+
   const buildPayload = () => {
     const logoUrl = ev.partner_mecholelot ? MECHOLELOT_LOGO_URL : ev.partner_logo_url.trim();
     const logoAlt = ev.partner_mecholelot ? "מחוללות קהילה" : ev.partner_logo_alt.trim();
@@ -136,6 +166,8 @@ export default function AdminEventEditor() {
       hebrew_date: ev.hebrew_date || null,
       location: ev.location || null,
       venue_accessible: ev.venue_accessible === true,
+      card_compact: ev.card_compact === true,
+      card_summary: ev.card_summary.trim() || null,
       city: ev.city || null,
       cover_image: ev.cover_image,
       capacity: ev.capacity ? parseInt(ev.capacity) : null,
@@ -159,7 +191,7 @@ export default function AdminEventEditor() {
       instructor: ev.event_type === "course" ? ev.instructor.trim() || null : null,
       menu: ev.menu || null,
       partner_logo: logoUrl ? { url: logoUrl, alt: logoAlt || "לוגו שותף" } : null,
-      poster_style: ev.event_type === "save_the_date" ? {
+      poster_style: ev.event_type === "save_the_date" || cropChanged ? {
         objectFit: ev.poster_fit,
         positionX: ev.poster_pos_x,
         positionY: ev.poster_pos_y,
@@ -269,7 +301,38 @@ export default function AdminEventEditor() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <Field label="כותרת"><Input value={ev.title} onChange={(e) => setEv({ ...ev, title: e.target.value })} /></Field>
-          <Field label="תיאור"><Textarea rows={6} value={ev.description} onChange={(e) => setEv({ ...ev, description: e.target.value })} /></Field>
+          <div>
+            <div className="flex items-end justify-between gap-2">
+              <Label htmlFor="event-description" className="text-xs">תיאור</Label>
+              <div className="flex gap-1">
+                <Button type="button" variant="outline" size="sm" onClick={() => markDescription("bold")}><Bold className="h-4 w-4 me-1" />הדגשה</Button>
+                <Button type="button" variant="outline" size="sm" onClick={() => markDescription("heading")}><Heading2 className="h-4 w-4 me-1" />כותרת משנה</Button>
+              </div>
+            </div>
+            <Textarea id="event-description" ref={descriptionRef} rows={8} className="mt-1" value={ev.description} onChange={(e) => setEv({ ...ev, description: e.target.value })} />
+            <p className="mt-1 text-xs text-muted-foreground">סמני מילים ולחצי „הדגשה”, או עמדי על שורה ולחצי „כותרת משנה”. הסימנים ** ו־## לא יופיעו באתר.</p>
+            {/\*\*|^## /m.test(ev.description) && (
+              <div className="mt-2 rounded-lg border bg-background p-4" data-testid="description-preview">
+                <p className="mb-2 text-xs text-muted-foreground">כך זה ייראה בפרטי האירוע:</p>
+                <EventRichText text={ev.description} />
+              </div>
+            )}
+          </div>
+          <div className="rounded-lg border bg-background p-4 space-y-3">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <Label htmlFor="card-compact" className="text-sm font-medium">גלויה מצומצמת</Label>
+                <p className="text-xs text-muted-foreground">על הגלויה יופיעו רק הכותרת, התאריך ומשפט קצר. כל שאר הפרטים וההרשמה ייפתחו בלחיצה על הגלויה.</p>
+              </div>
+              <Switch id="card-compact" checked={ev.card_compact} onCheckedChange={(v) => setEv({ ...ev, card_compact: v })} />
+            </div>
+            {ev.card_compact && (
+              <div>
+                <Label htmlFor="card-summary" className="text-xs">משפט קצר לגלויה (לא חובה)</Label>
+                <Textarea id="card-summary" rows={2} maxLength={300} value={ev.card_summary} onChange={(e) => setEv({ ...ev, card_summary: e.target.value })} />
+              </div>
+            )}
+          </div>
           {ev.event_type === "course" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Field label="מנחה"><Input value={ev.instructor} onChange={(e) => setEv({ ...ev, instructor: e.target.value })} /></Field>
@@ -363,15 +426,20 @@ export default function AdminEventEditor() {
               </p>
             )}
           </div>
-          {ev.event_type === "save_the_date" && (
+          {(ev.event_type === "save_the_date" || ev.cover_image) && (
             <div className="bg-background border rounded-lg p-4 space-y-4">
               <div>
-                <h3 className="font-medium text-sm">מיקום וחיתוך פוסטר</h3>
-                <p className="text-xs text-muted-foreground mt-1">שליטה על אופן הצגת תמונת ה-Save the Date בכרטיס.</p>
+                <h3 className="font-medium text-sm">חיתוך התמונה</h3>
+                <p className="text-xs text-muted-foreground mt-1">בחרי איזה חלק מהתמונה יופיע על כרטיס האירוע ובפרטי האירוע.</p>
               </div>
 
               {/* Live preview */}
-              {ev.cover_image && (
+              {ev.cover_image && ev.event_type !== "save_the_date" && (
+                <div className="rounded-lg overflow-hidden border bg-white" style={{ aspectRatio: "2.2 / 1" }}>
+                  <img src={ev.cover_image} alt="תצוגת החיתוך" className="h-full w-full object-cover" style={eventImageStyle({ objectFit: ev.poster_fit, positionX: ev.poster_pos_x, positionY: ev.poster_pos_y, scale: ev.poster_scale })} />
+                </div>
+              )}
+              {ev.cover_image && ev.event_type === "save_the_date" && (
                 <div className="rounded-lg overflow-hidden border bg-white" style={{ aspectRatio: "16 / 9" }}>
                   <div
                     className="w-full h-full"

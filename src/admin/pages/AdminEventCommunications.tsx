@@ -1,3 +1,4 @@
+import { plainEventText } from "@/lib/eventText";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -119,7 +120,7 @@ export default function AdminEventCommunications({ system = false }: { system?: 
         setEvent(row);
         const existing = (messages.data ?? []) as unknown as CommunicationDraft[];
         setHistory(existing);
-        setDraft(existing[0] ?? { event_id: id, subject: row.title, title: row.title, body: row.description ?? "", registration_url: row.registration?.url ?? "", brand_logo_url: "", show_brand_logo: true, extra_logos: row.partner_logo ? [row.partner_logo] : [], audience: "website", google_label: "", message_kind: "announcement", planned_at: null });
+        setDraft(existing[0] ?? { event_id: id, subject: row.title, title: row.title, body: plainEventText(row.description ?? ""), registration_url: row.registration?.url ?? "", brand_logo_url: "", show_brand_logo: true, extra_logos: row.partner_logo ? [row.partner_logo] : [], audience: "website", google_label: "", message_kind: "announcement", planned_at: null });
       });
     }
     return () => { cancelled = true; };

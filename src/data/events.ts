@@ -48,6 +48,10 @@ export interface EventItem {
   tag?: string;
   partnerLogo?: { url: string; alt: string };
   featured?: boolean;
+  /** Card shows only key details; everything else opens on click. */
+  cardCompact?: boolean;
+  /** Optional short line shown on a compact card. */
+  cardSummary?: string;
   /** Poster (Save the Date) image display controls */
   posterStyle?: {
     objectFit?: "cover" | "contain";

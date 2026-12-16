@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import EventCard from "@/components/EventCard";
 import EventDetailsDialog from "@/components/EventDetailsDialog";
 import { eventOccurrenceDates } from "@/lib/eventSeries";
+import { placeUnopenedAfterNearest } from "@/lib/upcomingEvents";
 
 const Events = () => {
   const [month, setMonth] = useState<Date>(startOfMonth(new Date()));
@@ -55,7 +56,7 @@ const Events = () => {
   );
   const [kind, setKind] = useState<"all" | "events" | "series">("all");
   const courses = kind === "events" ? [] : futureEvents.filter((e) => e.eventType === "course");
-  const upcoming = kind === "series" ? [] : futureEvents.filter((e) => e.eventType !== "course");
+  const upcoming = kind === "series" ? [] : placeUnopenedAfterNearest(futureEvents.filter((e) => e.eventType !== "course"));
   /* one mixed list: regular events first (registration matters most), series after them */
   const upcomingList = useMemo(() => [...upcoming, ...courses], [upcoming, courses]);
 

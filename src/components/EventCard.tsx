@@ -8,6 +8,12 @@ import { cn } from "@/lib/utils";
 import RegistrationButton from "@/components/EventRegistrationButton";
 import { seriesSchedule } from "@/lib/eventSeries";
 import EventVenueAccessibility from "@/components/EventVenueAccessibility";
+import { plainEventText } from "@/lib/eventText";
+import { cardImageStyle } from "@/lib/eventImage";
+
+const OpensSoonChip = ({ className }: { className?: string }) => (
+  <span className={cn("inline-block px-3 py-1 rounded-full bg-background/95 text-primary border border-primary/30 text-xs font-semibold shadow-sm", className)}>ייפתח בקרוב</span>
+);
 
 const openFromCard = (e: React.MouseEvent, open: () => void) => {
   if ((e.target as HTMLElement).closest("a,button")) return;
@@ -19,6 +25,10 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
   const weekday = format(d, "EEEE", { locale: he });
   const isSaveTheDate = event.eventType === "save_the_date";
   const isPoster = isSaveTheDate && !!event.image && !homepage;
+  const opensSoon = event.registrationStatus === "not_open";
+  const compactCard = event.cardCompact === true;
+  const imageStyle = cardImageStyle(event);
+  const cardText = compactCard ? (event.cardSummary ?? "") : plainEventText(event.description);
   // Default early-price deadline: midnight (00:00) of the day before the event
   const defaultDeadline = new Date(d);
   defaultDeadline.setDate(defaultDeadline.getDate() - 1);
@@ -28,22 +38,23 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
 
   if (event.eventType === "course" && !homepage) {
     return <article id={`event-${event.id}`} onClick={(e) => openFromCard(e, () => onOpen(event))} className="group cursor-pointer rounded-lg overflow-hidden border border-border bg-card flex flex-col" dir="rtl">
-      {event.image && <div className="relative h-44 md:h-48 shrink-0 overflow-hidden bg-accent"><img src={event.image} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" /></div>}
+      {event.image && <div className="relative h-44 md:h-48 shrink-0 overflow-hidden bg-accent"><img src={event.image} alt={event.title} style={imageStyle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />{opensSoon && <OpensSoonChip className="absolute top-3 left-3" />}</div>}
       <div className="p-5 flex flex-col flex-1 gap-3">
+        {opensSoon && !event.image && <OpensSoonChip className="self-start" />}
         {!homepage && <Badge variant="secondary" className="self-start">{event.tag || "סדרת מפגשים"}</Badge>}
         <h3 className="text-xl md:text-2xl font-semibold leading-snug text-foreground">{homepage ? event.title.split(/סדרות? חורף/)[0].trim() : event.title}</h3>
         {event.instructor && <p className="text-sm text-muted-foreground">עם {event.instructor}</p>}
         <p className="font-medium text-primary text-sm">{seriesSchedule(event)}</p>
         <p className="text-sm text-muted-foreground">{format(d, "d.M.yy")}{event.endDate ? ` – ${format(parseISO(event.endDate), "d.M.yy")}` : ""}</p>
-        <p className="text-sm">{event.location}{event.city ? ` · ${event.city}` : ""}</p>
-        <EventVenueAccessibility accessible={event.venueAccessible} />
-        {event.description && <p className="text-sm text-muted-foreground line-clamp-2">{event.description}</p>}
+        {!compactCard && <p className="text-sm">{event.location}{event.city ? ` · ${event.city}` : ""}</p>}
+        {!compactCard && <EventVenueAccessibility accessible={event.venueAccessible} />}
+        {cardText && <p className={cn("text-sm text-muted-foreground", compactCard ? "whitespace-pre-line" : "line-clamp-2")}>{cardText}</p>}
         <Button variant="link" className="self-start p-0 h-auto" onClick={() => onOpen(event)}>כל מפגשי הסדרה <ArrowLeft className="h-3 w-3" /></Button>
-        {homepage && (event.earlyPrice != null || event.regularPrice != null) && <div className="grid grid-cols-2 gap-2 mt-auto pt-3">
+        {homepage && !compactCard && (event.earlyPrice != null || event.regularPrice != null) && <div className="grid grid-cols-2 gap-2 mt-auto pt-3">
           {event.earlyPrice != null && <div className="rounded-xl border border-primary/30 bg-accent p-3 text-center"><p className="text-[11px] text-muted-foreground">רישום מוקדם</p><p className="text-lg font-semibold text-primary">₪{event.earlyPrice}</p></div>}
           {event.regularPrice != null && <div className="rounded-xl border border-border bg-muted/30 p-3 text-center"><p className="text-[11px] text-muted-foreground">רישום רגיל</p><p className="text-lg font-semibold text-foreground">₪{event.regularPrice}</p></div>}
         </div>}
-        {!homepage && <div className="mt-auto pt-2"><RegistrationButton event={event} /></div>}
+        {!homepage && !compactCard && <div className="mt-auto pt-2"><RegistrationButton event={event} /></div>}
       </div>
     </article>;
   }
@@ -155,6 +166,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
             src={event.image}
             alt={event.title}
             loading="lazy"
+            style={imageStyle}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
@@ -167,9 +179,14 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
             סדרת חורף
           </div>
         )}
-        {isSaveTheDate && (
-          <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold tracking-wide shadow-sm">
-            SAVE THE DATE
+        {(isSaveTheDate || opensSoon) && (
+          <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+            {isSaveTheDate && (
+              <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold tracking-wide shadow-sm">
+                SAVE THE DATE
+              </span>
+            )}
+            {opensSoon && <OpensSoonChip />}
           </div>
         )}
         {event.partnerLogo && (() => {
@@ -201,9 +218,9 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
         <h3 className={cn("text-xl md:text-2xl font-semibold text-foreground leading-snug whitespace-pre-line", homepage && "md:min-h-[66px]")}>
           {homepage ? event.title.split(/סדרות? חורף/)[0].trim() : event.title}
         </h3>
-        {(event.description || homepage) && (
-          <p className={cn("mt-3 text-sm text-foreground/70 font-light leading-relaxed line-clamp-2", homepage && "md:min-h-[46px]")}>
-            {event.eventType === "course" && event.instructor ? `עם ${event.instructor} · ` : ""}{event.description}
+        {(cardText || homepage) && (
+          <p className={cn("mt-3 text-sm text-foreground/70 font-light leading-relaxed", compactCard ? "whitespace-pre-line" : "line-clamp-2", homepage && "md:min-h-[46px]")}>
+            {event.eventType === "course" && event.instructor ? `עם ${event.instructor} · ` : ""}{cardText}
           </p>
         )}
         <span className="mt-2 text-xs font-medium text-primary">{event.eventType === "course" ? "כל מפגשי הסדרה ←" : "לכל הפרטים ←"}</span>
@@ -227,7 +244,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
               </span>
             )}
           </div>
-          {!isSaveTheDate && event.location && (
+          {!isSaveTheDate && !compactCard && event.location && (
             <div className="flex items-start gap-2">
               <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <span>
@@ -236,13 +253,13 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
               </span>
             </div>
           )}
-          {!isSaveTheDate && event.menu && (
+          {!isSaveTheDate && !compactCard && event.menu && (
             <div className="flex items-start gap-2">
               <Utensils className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <span>{event.menu}</span>
             </div>
           )}
-          <EventVenueAccessibility accessible={event.venueAccessible} />
+          {!compactCard && <EventVenueAccessibility accessible={event.venueAccessible} />}
         </div>
 
         {isSaveTheDate ? (
@@ -251,7 +268,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
           </div>
         ) : (
           <>
-            <div className={cn("grid grid-cols-2 gap-2 items-stretch", homepage ? "mt-auto pt-5" : "mt-5")}>
+            {!compactCard && <div className={cn("grid grid-cols-2 gap-2 items-stretch", homepage ? "mt-auto pt-5" : "mt-5")}>
               {event.earlyPrice != null ? (
                 <div
                   className={cn(
@@ -285,9 +302,9 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
                   <div className={cn("mt-0.5 text-sm", homepage && "text-lg")}>—</div>
                 </div>
               )}
-            </div>
+            </div>}
 
-            {!homepage && <div className="mt-auto pt-4">
+            {!homepage && !compactCard && <div className="mt-auto pt-4">
               <RegistrationButton event={event} />
             </div>}
           </>

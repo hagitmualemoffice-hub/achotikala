@@ -2925,6 +2925,8 @@ export type Database = {
       events_db: {
         Row: {
           capacity: number | null
+          card_compact: boolean
+          card_summary: string | null
           city: string | null
           cover_image: string | null
           created_at: string
@@ -2960,6 +2962,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           capacity?: number | null
+          card_compact?: boolean
+          card_summary?: string | null
           city?: string | null
           cover_image?: string | null
           created_at?: string
@@ -2994,6 +2998,8 @@ export type Database = {
         }
         Update: {
           capacity?: number | null
+          card_compact?: boolean
+          card_summary?: string | null
           city?: string | null
           cover_image?: string | null
           created_at?: string
