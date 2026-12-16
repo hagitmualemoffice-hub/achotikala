@@ -8,8 +8,10 @@ import { eventOccurrenceDates, seriesSchedule } from "@/lib/eventSeries";
 import EventVenueAccessibility from "@/components/EventVenueAccessibility";
 import EventRichText from "@/components/EventRichText";
 import { cardImageStyle } from "@/lib/eventImage";
+import { DATE_TBD_LABEL } from "@/lib/eventDate";
 
 const dateLabel = (event: EventItem) => {
+  if (event.dateTbd) return DATE_TBD_LABEL;
   const d = parseISO(event.date);
   if (Number.isNaN(d.getTime())) return event.date;
   if (event.endDate && event.endDate !== event.date) {
@@ -48,8 +50,8 @@ export default function EventDetailsDialog({
                 <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>
                   {dateLabel(event)}
-                  {event.hebrewDate ? ` · ${event.hebrewDate}` : ""}
-                  {!isSaveTheDate && event.time ? ` | ${event.time}${event.endTime ? ` עד ${event.endTime}` : ""}` : ""}
+                  {!event.dateTbd && event.hebrewDate ? ` · ${event.hebrewDate}` : ""}
+                  {!isSaveTheDate && !event.dateTbd && event.time ? ` | ${event.time}${event.endTime ? ` עד ${event.endTime}` : ""}` : ""}
                 </span>
               </div>
               {event.location && (

@@ -33,4 +33,8 @@ describe("events whose registration has not opened yet", () => {
     const unopened = open.map((item) => ({ ...item, registrationStatus: "not_open" as const }));
     expect(placeUnopenedAfterNearest(unopened)).toEqual(unopened);
   });
+  it("places an event with no date yet right after the nearest event", () => {
+    const list = [event("first", "2026-11-28"), event("second", "2026-11-30"), { ...event("undated", "2099-12-31"), dateTbd: true }];
+    expect(upcomingEvents(list, now).map((item) => item.id)).toEqual(["first", "undated", "second"]);
+  });
 });

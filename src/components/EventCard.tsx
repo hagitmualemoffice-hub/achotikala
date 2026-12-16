@@ -10,6 +10,7 @@ import { seriesSchedule } from "@/lib/eventSeries";
 import EventVenueAccessibility from "@/components/EventVenueAccessibility";
 import { plainEventText } from "@/lib/eventText";
 import { cardImageStyle } from "@/lib/eventImage";
+import { DATE_TBD_LABEL } from "@/lib/eventDate";
 
 const OpensSoonChip = ({ className }: { className?: string }) => (
   <span className={cn("inline-block px-3 py-1 rounded-full bg-background/95 text-primary border border-primary/30 text-xs font-semibold shadow-sm", className)}>ייפתח בקרוב</span>
@@ -26,6 +27,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
   const isSaveTheDate = event.eventType === "save_the_date";
   const isPoster = isSaveTheDate && !!event.image && !homepage;
   const opensSoon = event.registrationStatus === "not_open";
+  const dateTbd = event.dateTbd === true;
   const compactCard = event.cardCompact === true;
   const imageStyle = cardImageStyle(event);
   const cardText = compactCard ? (event.cardSummary ?? "") : plainEventText(event.description);
@@ -45,7 +47,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
         <h3 className="text-xl md:text-2xl font-semibold leading-snug text-foreground">{homepage ? event.title.split(/סדרות? חורף/)[0].trim() : event.title}</h3>
         {event.instructor && <p className="text-sm text-muted-foreground">עם {event.instructor}</p>}
         <p className="font-medium text-primary text-sm">{seriesSchedule(event)}</p>
-        <p className="text-sm text-muted-foreground">{format(d, "d.M.yy")}{event.endDate ? ` – ${format(parseISO(event.endDate), "d.M.yy")}` : ""}</p>
+        <p className="text-sm text-muted-foreground">{dateTbd ? DATE_TBD_LABEL : <>{format(d, "d.M.yy")}{event.endDate ? ` – ${format(parseISO(event.endDate), "d.M.yy")}` : ""}</>}</p>
         {!compactCard && <p className="text-sm">{event.location}{event.city ? ` · ${event.city}` : ""}</p>}
         {!compactCard && <EventVenueAccessibility accessible={event.venueAccessible} />}
         {cardText && <p className={cn("text-sm text-muted-foreground", compactCard ? "whitespace-pre-line" : "line-clamp-2")}>{cardText}</p>}
@@ -61,7 +63,7 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
 
 
   if (isPoster) {
-    const dateLabel = event.endDate && event.endDate !== event.date
+    const dateLabel = dateTbd ? DATE_TBD_LABEL : event.endDate && event.endDate !== event.date
       ? `${format(d, "d בMMMM", { locale: he })} – ${format(parseISO(event.endDate), "d בMMMM yyyy", { locale: he })}`
       : `${weekday}, ${format(d, "d בMMMM yyyy", { locale: he })}`;
     const ps = event.posterStyle ?? {};
@@ -228,7 +230,9 @@ const EventCard = ({ event, onOpen, homepage = false }: { event: EventItem; onOp
         <div className={cn("mt-5 space-y-2.5 text-sm text-foreground/75", homepage && "md:min-h-[100px]")}>
           <div className="flex items-start gap-2">
             <CalendarIcon className="h-4 w-4 text-primary shrink-0" />
-            {event.eventType === "course" ? (
+            {dateTbd ? (
+              <span>{DATE_TBD_LABEL}</span>
+            ) : event.eventType === "course" ? (
               <span><span className="block font-medium text-primary">{seriesSchedule(event)}</span>{format(d, "d.M.yy")}{event.endDate ? ` – ${format(parseISO(event.endDate), "d.M.yy")}` : ""}</span>
             ) : event.endDate && event.endDate !== event.date ? (
               <span>

@@ -44,7 +44,8 @@ const row = (icon: string, text: string) =>
 export function eventEmailHtml({ title, body, registrationHref, logoHtml, coverUrl, event, unsubscribeUrl, information = false }: EmailInput): string {
   const font = "Heebo,'Segoe UI',Arial,sans-serif";
   const time = event.event_time ? ` | ${escape(event.event_time)}${event.end_time ? ` עד ${escape(event.end_time)}` : ''}` : '';
-  const when = `${escape(hebrewDay(event.event_date))}${event.hebrew_date ? ` · ${escape(event.hebrew_date)}` : ''}${time}`;
+  // An event without a date yet shows the same wording as the site instead of its placeholder date.
+  const when = event.date_tbd === true ? 'פרטים בקרוב' : `${escape(hebrewDay(event.event_date))}${event.hebrew_date ? ` · ${escape(event.hebrew_date)}` : ''}${time}`;
   const where = event.location ? `${escape(event.location)}${event.city ? ` · ${escape(event.city)}` : ''}` : '';
   const details = [when ? row('calendar', when) : '', where ? row('map-pin', where) : '',
     event.menu ? row('utensils', escape(event.menu).replace(/\n/g, '<br>')) : '',

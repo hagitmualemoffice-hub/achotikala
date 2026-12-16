@@ -21,6 +21,7 @@ import EventRichText from "@/components/EventRichText";
 import { eventImageStyle } from "@/lib/eventImage";
 
 const MECHOLELOT_LOGO_URL = "/__l5e/assets-v1/c55f08c4-64dd-4c6a-af41-247164517830/mecholelot-kehila.png";
+import { DATE_TBD_PLACEHOLDER } from "@/lib/eventDate";
 import levHairLogo from "@/assets/lev-hair-logo.png.asset.json";
 const LEV_HAIR_LOGO_URL = levHairLogo.url;
 const LEV_HAIR_LOGO_ALT = "מנהל קהילתי לב העיר";
@@ -30,6 +31,7 @@ const empty = {
   hebrew_date: "", location: "", city: "", cover_image: null as string | null,
   venue_accessible: false,
   card_compact: false,
+  date_tbd: false,
   card_summary: "",
   capacity: "", early_price: "", regular_price: "", early_price_deadline: "",
   registration_type: "tickchak", registration_url: "", registration_email: "",
@@ -90,8 +92,9 @@ export default function AdminEventEditor() {
         const isMecholelot = pLogo?.url === MECHOLELOT_LOGO_URL;
         setEv({
           title: data.title, description: data.description ?? "",
-          event_date: data.event_date,
-          end_date: (data as { end_date?: string | null }).end_date ?? "",
+          date_tbd: data.date_tbd === true,
+          event_date: data.date_tbd === true ? "" : data.event_date,
+          end_date: data.date_tbd === true ? "" : (data as { end_date?: string | null }).end_date ?? "",
           event_time: data.event_time ?? "",
           end_time: data.end_time ?? "", hebrew_date: data.hebrew_date ?? "",
           location: data.location ?? "", city: data.city ?? "",
@@ -153,14 +156,18 @@ export default function AdminEventEditor() {
     requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(caret, caret); });
   };
 
+  // A weekly series is built from its dates, so only single events can wait for a date.
+  const dateTbd = ev.date_tbd && ev.event_type !== "course";
+
   const buildPayload = () => {
     const logoUrl = ev.partner_mecholelot ? MECHOLELOT_LOGO_URL : ev.partner_logo_url.trim();
     const logoAlt = ev.partner_mecholelot ? "מחוללות קהילה" : ev.partner_logo_alt.trim();
     return {
       title: ev.title.trim(),
       description: ev.description || null,
-      event_date: ev.event_date,
-      end_date: ev.end_date || null,
+      date_tbd: dateTbd,
+      event_date: dateTbd ? DATE_TBD_PLACEHOLDER : ev.event_date,
+      end_date: dateTbd ? null : ev.end_date || null,
       event_time: ev.event_time || null,
       end_time: ev.end_time || null,
       hebrew_date: ev.hebrew_date || null,
@@ -202,7 +209,8 @@ export default function AdminEventEditor() {
 
 
   const save = async (statusOverride?: string) => {
-    if (!ev.title || !ev.event_date) return toast.error("חסרים כותרת ותאריך");
+    if (!ev.title.trim()) return toast.error("חסרה כותרת לאירוע");
+    if (!dateTbd && !ev.event_date) return toast.error("חסר תאריך. אם עדיין אין תאריך, סמני „עדיין אין תאריך”");
     if (ev.event_type === "course" && (!ev.end_date || ev.end_date < ev.event_date)) return toast.error("יש לבחור תאריך סיום לסדרה שאינו מוקדם מתאריך ההתחלה");
     setSaving(true);
     try {
@@ -339,8 +347,17 @@ export default function AdminEventEditor() {
               <Field label="יום קבוע בשבוע"><Select value={ev.recurrence_weekday} onValueChange={(v) => setEv({ ...ev, recurrence_weekday: v })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{weekdayNames.map((day, i) => <SelectItem key={day} value={String(i)}>{day}</SelectItem>)}</SelectContent></Select></Field>
             </div>
           )}
+          {ev.event_type !== "course" && (
+            <div className="flex items-center justify-between gap-4 rounded-lg border bg-background p-4">
+              <div>
+                <Label htmlFor="date-tbd" className="text-sm font-medium">עדיין אין תאריך</Label>
+                <p className="text-xs text-muted-foreground">אפשר לפרסם בלי תאריך. במקום התאריך יופיע באתר „פרטים בקרוב”, והאירוע יוצג מיד אחרי האירוע הקרוב ביותר.</p>
+              </div>
+              <Switch id="date-tbd" checked={ev.date_tbd} onCheckedChange={(v) => setEv({ ...ev, date_tbd: v })} />
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-3">
-            <Field label={ev.event_type === "course" ? "תחילת הסדרה" : "תאריך"}><Input type="date" value={ev.event_date} onChange={(e) => setEv({ ...ev, event_date: e.target.value })} /></Field>
+            <Field label={ev.event_type === "course" ? "תחילת הסדרה" : "תאריך"}><Input type="date" disabled={dateTbd} value={ev.event_date} onChange={(e) => setEv({ ...ev, event_date: e.target.value })} /></Field>
             <Field label={ev.event_type === "course" ? "סיום הסדרה" : "תאריך סיום (אירוע רב־יומי, אופציונלי)"}><Input type="date" value={ev.end_date} onChange={(e) => setEv({ ...ev, end_date: e.target.value })} /></Field>
             <Field label="תאריך עברי"><Input value={ev.hebrew_date} onChange={(e) => setEv({ ...ev, hebrew_date: e.target.value })} placeholder='ה" באב' /></Field>
             <Field label="שעת התחלה"><Input value={ev.event_time} onChange={(e) => setEv({ ...ev, event_time: e.target.value })} placeholder="19:30" /></Field>

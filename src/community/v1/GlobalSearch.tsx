@@ -4,6 +4,7 @@
  * She types once and gets the best few results from every area she is allowed
  * to see, grouped by area, with a way to open the full search page.
  */
+import { DATE_TBD_PLACEHOLDER } from "@/lib/eventDate";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -157,7 +158,7 @@ export const SearchRows = ({
           <p className={meta}>
             <span className="inline-flex items-center gap-1">
               <CalendarDays className="h-3 w-3" />
-              {e.event_date ?? "מועד יפורסם"}
+              {e.event_date && e.event_date !== DATE_TBD_PLACEHOLDER ? e.event_date : "מועד יפורסם"}
             </span>
             {e.event_time ? <span>{e.event_time}</span> : null}
             {e.location || e.city ? <span>{e.location ?? e.city}</span> : null}

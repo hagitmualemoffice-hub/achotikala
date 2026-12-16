@@ -16,6 +16,7 @@ const fetchUpcomingEvents = async (): Promise<CommunityEvent[]> => {
     .select("id, title, event_date, event_time, location, city")
     .eq("status", "published")
     .gte("event_date", today)
+    .eq("date_tbd", false)
     .order("event_date", { ascending: true })
     .limit(3);
   if (error || !data) return [];

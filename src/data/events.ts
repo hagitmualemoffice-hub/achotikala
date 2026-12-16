@@ -50,6 +50,8 @@ export interface EventItem {
   featured?: boolean;
   /** Card shows only key details; everything else opens on click. */
   cardCompact?: boolean;
+  /** No date decided yet: shown as „פרטים בקרוב” instead of a date. */
+  dateTbd?: boolean;
   /** Optional short line shown on a compact card. */
   cardSummary?: string;
   /** Poster (Save the Date) image display controls */

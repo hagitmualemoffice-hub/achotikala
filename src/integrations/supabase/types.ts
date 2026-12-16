@@ -2931,6 +2931,7 @@ export type Database = {
           cover_image: string | null
           created_at: string
           created_by: string | null
+          date_tbd: boolean
           description: string | null
           early_price: number | null
           early_price_deadline: string | null
@@ -2968,6 +2969,7 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           created_by?: string | null
+          date_tbd?: boolean
           description?: string | null
           early_price?: number | null
           early_price_deadline?: string | null
@@ -3004,6 +3006,7 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           created_by?: string | null
+          date_tbd?: boolean
           description?: string | null
           early_price?: number | null
           early_price_deadline?: string | null

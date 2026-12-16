@@ -86,7 +86,7 @@ export function bodyToWhatsapp(body: string, information = false): string {
   }).join("\n");
 }
 
-type WhatsappEvent = { event_date?: string | null; event_time?: string | null; location?: string | null; city?: string | null; capacity?: number | null; early_price?: number | null; early_price_deadline?: string | null; regular_price?: number | null };
+type WhatsappEvent = { date_tbd?: boolean | null; event_date?: string | null; event_time?: string | null; location?: string | null; city?: string | null; capacity?: number | null; early_price?: number | null; early_price_deadline?: string | null; regular_price?: number | null };
 
 /** Same Hebrew date wording as the email: weekday, day and month. */
 const hebrewDay = (iso: string | null | undefined, withWeekday = true) => {
@@ -102,7 +102,7 @@ const hebrewDay = (iso: string | null | undefined, withWeekday = true) => {
  * details, prices and registration at the bottom.
  */
 export function whatsappMessage(draft: Pick<CommunicationDraft, "title" | "body" | "registration_url"> & { communication_kind?: string }, event?: WhatsappEvent): string {
-  const when = event ? [hebrewDay(event.event_date), event.event_time].filter(Boolean).join(" · ") : "";
+  const when = !event ? "" : event.date_tbd === true ? "פרטים בקרוב" : [hebrewDay(event.event_date), event.event_time].filter(Boolean).join(" · ");
   const where = event ? [event.location, event.city].filter(Boolean).join(" · ") : "";
   const seats = event?.capacity != null ? `${event.capacity} מקומות` : "";
   const facts = [

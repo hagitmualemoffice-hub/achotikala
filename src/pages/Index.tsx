@@ -195,10 +195,11 @@ function useNextUpcomingEvent() {
     if (!events.length) {
       return { title: "לאירועים הקרובים", date: "לפרטים נוספים", href: "/events" };
     }
-    const next = [...events].sort((a, b) => a.date.localeCompare(b.date))[0];
+    const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+    const next = sorted.find((e) => !e.dateTbd) ?? sorted[0];
     return {
       title: next.title.replace(/\n/g, " "),
-      date: format(parseISO(next.date), "EEEE", { locale: he }).replace("יום שבת", 'מוצ"ש'),
+      date: next.dateTbd ? "פרטים בקרוב" : format(parseISO(next.date), "EEEE", { locale: he }).replace("יום שבת", 'מוצ"ש'),
       href: "/events",
     };
   }, [events]);

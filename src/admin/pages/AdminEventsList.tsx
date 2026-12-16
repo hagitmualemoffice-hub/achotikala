@@ -17,6 +17,7 @@ type Ev = {
   status: string;
   event_type: string | null;
   end_date: string | null;
+  date_tbd: boolean;
 };
 
 export default function AdminEventsList() {
@@ -25,7 +26,7 @@ export default function AdminEventsList() {
   const load = async () => {
     const { data, error } = await supabase
       .from("events_db")
-      .select("id,title,event_date,end_date,city,status,event_type")
+      .select("id,title,event_date,end_date,city,status,event_type,date_tbd")
       .order("event_date", { ascending: false });
     if (error) toast.error(error.message);
     setItems((data as Ev[]) ?? []);
@@ -76,7 +77,7 @@ export default function AdminEventsList() {
               {items.map((e) => (
                 <TableRow key={e.id}>
                   <TableCell className="font-medium">{e.title}{e.event_type === "course" && <Badge variant="secondary" className="ms-2">סדרה</Badge>}</TableCell>
-                  <TableCell>{new Date(e.event_date).toLocaleDateString("he-IL")}{e.event_type === "course" && e.end_date ? ` – ${new Date(e.end_date).toLocaleDateString("he-IL")}` : ""}</TableCell>
+                  <TableCell>{e.date_tbd ? "פרטים בקרוב" : <>{new Date(e.event_date).toLocaleDateString("he-IL")}{e.event_type === "course" && e.end_date ? ` – ${new Date(e.end_date).toLocaleDateString("he-IL")}` : ""}</>}</TableCell>
                   <TableCell>{e.city ?? "-"}</TableCell>
                   <TableCell>
                     <Badge variant={e.status === "published" ? "default" : "secondary"}>

@@ -41,6 +41,7 @@ export type DbRow = {
   menu: string | null;
   poster_style: EventItem["posterStyle"] | null;
   card_compact?: boolean | null;
+  date_tbd?: boolean | null;
   card_summary?: string | null;
 };
 
@@ -75,6 +76,7 @@ export const rowToEvent = (r: DbRow): EventItem => ({
   menu: r.menu ?? undefined,
   posterStyle: r.poster_style ?? undefined,
   cardCompact: r.card_compact === true,
+  dateTbd: r.date_tbd === true,
   cardSummary: r.card_summary?.trim() || undefined,
 });
 

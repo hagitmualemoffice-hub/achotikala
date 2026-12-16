@@ -37,3 +37,4 @@
 
 - Keep the magazine PDFs in CDN assets and link with the canonical absolute site origin; this removes large binaries from the legacy update repository while keeping links usable from file-based installs.
 - Render broadcast signatures through the shared broadcastSignature helper in mailing/test senders and admin previews; keep personal welcome replies excluded and retain the confirmed unsubscribe flow.
+- Mark undated events with events_db.date_tbd and keep the required event_date filled with the shared DATE_TBD_PLACEHOLDER; every date display must show the shared "פרטים בקרוב" label instead. A null date would crash older offline installs that sort and parse event dates.
